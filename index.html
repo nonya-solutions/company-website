@@ -1,1 +1,173 @@
-nonya solutions
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nonya Solutions | Custom software, built in Uganda</title>
+  <meta name="description" content="Nonya Solutions designs and builds custom software for businesses in Uganda. We are the company behind NonyFi, the platform for running paid WiFi hotspots.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nonya Solutions">
+  <meta property="og:title" content="Nonya Solutions | Custom software, built in Uganda">
+  <meta property="og:description" content="We design and build custom software, and we make NonyFi, the platform for running paid WiFi hotspots.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/nonya.svg">
+  <link rel="preload" href="assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="container site-header__row">
+      <a class="brand" href="#top" aria-label="Nonya Solutions, home">
+        <img src="assets/img/nonya.svg" alt="" width="32" height="32">
+        <span>Nonya Solutions</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-button>Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main" data-menu>
+        <a href="#nonyfi">NonyFi</a>
+        <a href="#services">Services</a>
+        <a href="#process">How we work</a>
+        <a href="#about">About</a>
+        <a class="button button--small" href="#contact">Start a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container" id="top">
+      <div class="hero__copy">
+        <h1>Custom software for the way you work</h1>
+        <div class="hero__aside">
+          <p>Nonya Solutions designs, builds and looks after software for businesses in Uganda. We also make NonyFi, our own platform for selling WiFi.</p>
+          <div class="button-row">
+            <a class="button" href="#contact">Start a project</a>
+            <a class="button button--quiet" href="#nonyfi">See NonyFi</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <svg class="stage__arcs" viewBox="0 0 800 800" aria-hidden="true">
+          <circle cx="400" cy="400" r="120"/><circle cx="400" cy="400" r="215"/><circle cx="400" cy="400" r="310"/><circle cx="400" cy="400" r="395"/>
+        </svg>
+        <img class="stage__dashboard" src="assets/img/dashboard.webp" width="1600" height="860" alt="The NonyFi dashboard, showing net sales, voucher sales, balance and a week of revenue">
+        <img class="stage__phone" src="assets/img/portal.webp" width="448" height="937" alt="A NonyFi WiFi login page on a phone, with a voucher field and packages to buy">
+      </div>
+      <p class="stage__caption">NonyFi: the owner’s dashboard and the customer’s login page. Sample data shown.</p>
+    </section>
+
+    <section class="section container" id="nonyfi">
+      <div class="section__head">
+        <div>
+          <p class="product-name"><img src="assets/img/nonyfi.svg" alt="" width="28" height="28">NonyFi, our flagship product</p>
+          <h2>Turn a MikroTik router into a WiFi business</h2>
+        </div>
+        <p>Cafés, hostels, shops and neighbourhood providers use a hotspot to sell internet by the hour, day or month. NonyFi handles the selling, the payments and the routers.</p>
+      </div>
+
+      <div class="explorer" data-tabs>
+        <div class="explorer__tabs" data-tablist aria-label="What NonyFi does">
+          <a class="explorer__tab" href="#panel-sell" id="tab-sell" data-tab><strong>Sell access</strong><span>Create packages, generate voucher codes in batches and print them.</span></a>
+          <a class="explorer__tab" href="#panel-paid" id="tab-paid" data-tab><strong>Get paid</strong><span>Customers pay with MTN or Airtel Mobile Money. Withdraw to a phone or a bank.</span></a>
+          <a class="explorer__tab" href="#panel-watch" id="tab-watch" data-tab><strong>Watch every router</strong><span>See who is online, traffic, processor load and memory for each site.</span></a>
+          <a class="explorer__tab" href="#panel-agents" id="tab-agents" data-tab><strong>Manage agents</strong><span>Know what each agent sold, what they spent and how much to collect.</span></a>
+        </div>
+        <div class="explorer__panels">
+          <div class="explorer__panel" id="panel-sell" data-panel><img src="assets/img/vouchers.webp" width="1600" height="1060" loading="lazy" alt="Voucher screen with totals, a weekly chart and a list of codes"></div>
+          <div class="explorer__panel" id="panel-paid" data-panel><img src="assets/img/payouts.webp" width="1600" height="1060" loading="lazy" alt="Payouts screen listing withdrawals to Mobile Money and bank accounts"></div>
+          <div class="explorer__panel" id="panel-watch" data-panel><img src="assets/img/router-health.webp" width="1600" height="1060" loading="lazy" alt="Router screen with uptime, active users, processor load and traffic charts"></div>
+          <div class="explorer__panel" id="panel-agents" data-panel><img src="assets/img/collections.webp" width="1600" height="1060" loading="lazy" alt="Collections screen showing sales, expenses and amount to collect per agent"></div>
+        </div>
+      </div>
+
+      <div class="product-cta">
+        <p>Free to start, with no monthly fee. NonyFi takes a commission on sales.</p>
+        <a class="button" href="https://hotspot.bvrdesign.africa">Visit NonyFi</a>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="services">
+      <div class="container">
+        <div class="section__head">
+          <h2>What we can build for you</h2>
+          <p>Every project is made to order. These are the kinds of work we know best, because our own product depends on all of them.</p>
+        </div>
+        <dl class="services">
+          <div class="service"><dt>Business systems</dt><dd>Sales, stock, bookings, staff and records in one place, replacing the notebooks and spreadsheets.</dd></div>
+          <div class="service"><dt>Web and mobile apps</dt><dd>Apps for your customers or your team that run in the browser and install on a phone.</dd></div>
+          <div class="service"><dt>Payments</dt><dd>Mobile Money collections, wallets, payouts and the ledger that keeps them all accounted for.</dd></div>
+          <div class="service"><dt>Dashboards and reports</dt><dd>Live figures for owners and managers, with exports for your accountant.</dd></div>
+          <div class="service"><dt>Connected devices</dt><dd>Software that sets up, monitors and controls routers and other equipment in the field.</dd></div>
+          <div class="service"><dt>Care after launch</dt><dd>Hosting, updates, fixes and new features once people are using it every day.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section container" id="process">
+      <div class="section__head">
+        <h2>From first call to daily use</h2>
+        <p>You see working software early and often, so changes happen while they are still cheap.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Understand</h3><p>We learn how the work gets done today and agree on the problem worth solving first.</p></li>
+        <li><h3>Design</h3><p>You click through the main screens before we write the code behind them.</p></li>
+        <li><h3>Build</h3><p>We deliver in small pieces that you can try, comment on and change.</p></li>
+        <li><h3>Launch and look after</h3><p>We put it live, train your team and stay available when something needs attention.</p></li>
+      </ol>
+    </section>
+
+    <section class="section container about" id="about">
+      <h2>We run what we build</h2>
+      <div class="about__text">
+        <p>Nonya Solutions is a software company in Uganda. We build custom systems for other businesses and run a product of our own.</p>
+        <p>NonyFi moves real money and keeps real routers online. That teaches us what software has to survive: slow connections, a payment that arrives late, a busy counter and a first-time user. We bring those lessons to every client project.</p>
+      </div>
+    </section>
+
+    <section class="container contact-wrap" id="contact">
+      <div class="contact">
+        <div class="contact__intro">
+          <h2>Tell us what you need built</h2>
+          <p>A few sentences are enough. Describe the problem, who will use the software and when you need it.</p>
+          <ul class="contact__details" data-contact-details></ul>
+        </div>
+        <form class="form" data-contact-form novalidate>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" autocomplete="name" required>
+            <p class="field__error" id="name-error"></p>
+          </div>
+          <div class="field">
+            <label for="reply">Email or phone number</label>
+            <input id="reply" name="reply" required>
+            <p class="field__error" id="reply-error"></p>
+          </div>
+          <div class="field">
+            <label for="message">What do you need?</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+            <p class="field__error" id="message-error"></p>
+          </div>
+          <button class="button" type="submit" data-submit>Write the message</button>
+          <p class="form__status" role="status" data-status></p>
+          <noscript><p class="form__status">This form needs JavaScript turned on.</p></noscript>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <a class="brand" href="#top"><img src="assets/img/nonya.svg" alt="" width="32" height="32"><span>Nonya Solutions</span></a>
+    <nav aria-label="Footer">
+      <a href="https://hotspot.bvrdesign.africa">NonyFi</a>
+      <a href="https://hotspot.bvrdesign.africa/terms">NonyFi terms</a>
+      <a href="https://hotspot.bvrdesign.africa/privacy">NonyFi privacy</a>
+    </nav>
+    <p>© 2026 Nonya Solutions, Uganda</p>
+  </footer>
+</body>
+</html>
