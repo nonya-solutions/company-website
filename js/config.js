@@ -5,5 +5,5 @@ export const contact = {
   email: "isaacmuwonge76@gmail.com",
   phone: "+256 754 014061",
   whatsapp: "256754014061",  // digits only, with country code
-  address: "",   // e.g. "Plot 1, Example Road, Kampala"
+  address: "Kavule, Makerere, Kampala",
 };

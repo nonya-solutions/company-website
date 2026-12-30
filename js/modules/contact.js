@@ -11,7 +11,7 @@ function renderDetails(list, { email, phone, whatsapp, address }) {
     whatsapp && { label: "WhatsApp", text: "Start a chat", href: `https://wa.me/${whatsapp}` },
     phone && { label: "Call", text: phone, href: `tel:${phone.replace(/[^\d+]/g, "")}` },
     email && { label: "Email", text: email, href: `mailto:${email}` },
-    address && { label: "Visit", text: address },
+    address && { label: "Visit", text: address, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${address}, Uganda`)}` },
   ].filter(Boolean);
 
   for (const { label, text, href } of items) {
