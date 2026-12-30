@@ -34,7 +34,7 @@
   <header class="site-header">
     <div class="container site-header__row">
       <a class="brand" href="index.html" aria-label="Nonya Solutions, home">
-        <img class="brand__logo" src="assets/img/logo.webp" alt="" width="40" height="40"><svg class="brand__logo brand__logo--dark" viewBox="0 0 256 256" width="40" height="40" aria-hidden="true"><path class="brand__ground" d="m128 14 98 57v114l-98 57-98-57V71z"/><path class="brand__accent" d="M112 77h4l28 68v34h-4l-28-68z"/><rect class="brand__stem" x="84" y="77" width="32" height="102" rx="4"/><rect class="brand__accent" x="143" y="77" width="29" height="102" rx="4"/></svg>
+        <svg class="brand__mark" viewBox="84 77 88 102" width="20" height="23" aria-hidden="true"><rect class="brand__stem" x="84" y="77" width="32" height="102" rx="4"/><path class="brand__accent" d="M112 77h4l28 68v34h-4l-28-68z"/><rect class="brand__accent" x="143" y="77" width="29" height="102" rx="4"/></svg>
         <span>Nonya Solutions</span>
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Main" data-menu>
@@ -62,9 +62,8 @@
   </header>
 
   <main id="main">
-    <section class="scene scene--head scene--full scene--blur contact-page" id="contact" data-theme="dark">
-      <img class="scene__photo" src="assets/img/wide-desk.webp" width="2000" height="1370" fetchpriority="high" alt="">
-      <div class="scene__content container contact">
+    <section class="contact-page" id="contact">
+      <div class="container contact">
         <div class="contact__intro">
           <h1>Request a precise quote</h1>
           <p>Tell us what you need and we’ll reply with a clear, itemised proposal, usually within 1–2 business days.</p>
@@ -79,7 +78,7 @@
           </div>
           <ul class="contact__details" data-contact-details></ul>
         </div>
-        <form class="glass form" data-contact-form novalidate>
+        <form class="form" data-contact-form novalidate>
           <div class="field">
             <label for="name">Full name</label>
             <input id="name" name="name" autocomplete="name" required>

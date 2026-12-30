@@ -34,7 +34,7 @@
   <header class="site-header">
     <div class="container site-header__row">
       <a class="brand" href="index.html" aria-label="Nonya Solutions, home">
-        <img class="brand__logo" src="assets/img/logo.webp" alt="" width="40" height="40"><svg class="brand__logo brand__logo--dark" viewBox="0 0 256 256" width="40" height="40" aria-hidden="true"><path class="brand__ground" d="m128 14 98 57v114l-98 57-98-57V71z"/><path class="brand__accent" d="M112 77h4l28 68v34h-4l-28-68z"/><rect class="brand__stem" x="84" y="77" width="32" height="102" rx="4"/><rect class="brand__accent" x="143" y="77" width="29" height="102" rx="4"/></svg>
+        <svg class="brand__mark" viewBox="84 77 88 102" width="20" height="23" aria-hidden="true"><rect class="brand__stem" x="84" y="77" width="32" height="102" rx="4"/><path class="brand__accent" d="M112 77h4l28 68v34h-4l-28-68z"/><rect class="brand__accent" x="143" y="77" width="29" height="102" rx="4"/></svg>
         <span>Nonya Solutions</span>
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Main" data-menu>
@@ -62,14 +62,12 @@
   </header>
 
   <main id="main">
-    <section class="scene scene--head scene--bright">
-      <img class="scene__photo" src="assets/img/wide-keyboard.webp" width="2000" height="1335" fetchpriority="high" alt="Close-up of a hand on a laptop keyboard">
-      <div class="scene__content page-head container">
-        <div class="page-head__copy">
-          <h1>Do careful work that people rely on</h1>
-          <p>We build software, networks and security for organisations in Uganda.</p>
-        </div>
-        <p class="scene__note glass"><strong>Three areas of work</strong>Software, networks and security</p>
+    <section class="page-head page-head--beside">
+      <img src="assets/img/wide-keyboard.webp" width="2000" height="1335" fetchpriority="high" alt="Close-up of a hand on a laptop keyboard">
+      <div class="page-head__copy">
+        <h1>Do careful work that people rely on</h1>
+        <p>We build software, networks and security for organisations in Uganda.</p>
+        <a class="button button--quiet" href="#open-roles">Open roles<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
       </div>
     </section>
 
@@ -110,7 +108,7 @@
     </section>
 
     <section class="container company">
-      <h2>Open roles</h2>
+      <h2 id="open-roles">Open roles</h2>
       <div class="company__text">
         <p>We have no roles advertised right now. If you do good work in one of these areas, introduce yourself: tell us what you do, show us something you’ve made and say how you’d like to work.</p>
         <ul class="ticks">

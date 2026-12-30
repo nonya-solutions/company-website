@@ -1,6 +1,6 @@
 /* Scroll reveals. Elements are only hidden once this has run, so the page is
    complete without JavaScript and for people who prefer less motion. */
-const TARGETS = ".section__head, .service, .items > li, .case, .faq details, .split__copy, .company > *, .director, .steps li, .cta > *, .shot";
+const TARGETS = ".section__head, .preamble > div > *, .service, .items > li, .case, .faq details, .split__copy, .company > *, .director, .steps li, .cta > *, .shot";
 
 export function initMotion() {
   if (!("IntersectionObserver" in window)) return;

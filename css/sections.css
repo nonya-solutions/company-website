@@ -8,15 +8,11 @@
 .scene { position: relative; isolation: isolate; display: grid; overflow: clip; background: var(--paper); color: var(--body); }
 .scene[data-theme="dark"], [data-theme="dark"] .scene { --body: #dde1e8; --line: rgb(255 255 255 / 0.16); --fill: rgb(255 255 255 / 0.12); }
 .scene__photo { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; }
-/* A plain tint under the text, clear where there is none. Only --blur scenes, whose
-   photos are too busy to read over, are blurred as well. */
-.scene::before, .scene::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
-.scene::before { display: none; z-index: -2; }
-.scene--blur::before { display: block; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); -webkit-mask-image: linear-gradient(var(--veil-to), #000 22%, transparent 68%); mask-image: linear-gradient(var(--veil-to), #000 22%, transparent 68%); }
+/* A plain tint under the text, clear where there is none. */
+.scene::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
 .scene::after { z-index: -1; background: linear-gradient(var(--veil-to), color-mix(in srgb, var(--paper) 86%, transparent) 5%, color-mix(in srgb, var(--paper) 70%, transparent) 50%, color-mix(in srgb, var(--paper) 14%, transparent) 95%); }
 .scene--bright { --body: color-mix(in srgb, var(--ink) 86%, var(--paper)); }
 .scene { --veil-to: 90deg; }
-.scene--full::before { -webkit-mask-image: none; mask-image: none; }
 .scene--full::after { background: color-mix(in srgb, var(--paper) 74%, transparent); }
 /* Scenes at the top of a page run up behind the glass header. */
 .scene--head { margin-top: calc(-1 * var(--header-height)); padding-top: var(--header-height); }
@@ -43,12 +39,47 @@
 .cable { fill: none; stroke: var(--line); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
 .cable--pulse { stroke: var(--cyan); stroke-width: 5; stroke-dasharray: 14 86; }
 
-/* Page heading, on every page but the home page */
+/* Page headings. Every page opens in its own way; the modifiers hold the difference. */
 .scene--head { min-height: clamp(27rem, 68vh, 42rem); }
 .page-head { display: grid; grid-template-columns: 1fr auto; gap: 2rem 3rem; align-items: end; padding-block: clamp(3rem, 6vw, 6rem) clamp(2rem, 4vw, 3.5rem); }
-.page-head__copy { display: grid; gap: 1.5rem; }
+.page-head__copy { display: grid; gap: 1.5rem; justify-items: start; }
 .page-head h1 { max-width: 12em; font-size: clamp(2.5rem, 6vw, 5.75rem); }
 .page-head__copy p { max-width: 38rem; font-size: clamp(1.125rem, 1.6vw, 1.375rem); }
+
+/* Services: three ways into the page */
+.page-head--index { grid-template-columns: 1fr; gap: clamp(2.5rem, 5vw, 4.5rem); }
+.page-head--index .page-head__copy { grid-template-columns: 1.7fr 1fr; gap: 1.5rem clamp(2rem, 6vw, 6rem); align-items: end; }
+.jump { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+.jump a { display: grid; grid-template-columns: auto 1fr auto; gap: 1.1rem; align-items: center; height: 100%; padding: 1.4rem 1.5rem; border-radius: var(--radius); background: var(--panel); text-decoration: none; transition: background-color 0.2s var(--ease); }
+.jump a:hover { background: var(--ground); color: var(--ink); }
+.jump .icon { width: 2rem; height: 2rem; color: var(--accent); }
+.jump strong { display: block; color: var(--ink); font-size: 1.375rem; font-weight: 650; line-height: 1.3; }
+.jump a:hover > .arrow, .page-head a[href^="#"]:hover > .arrow { transform: translateY(0.25em); }
+
+/* Work: one oversized line, stepped, with the introduction tucked under it */
+.page-head--stagger { grid-template-columns: 1fr; padding-bottom: clamp(1rem, 2vw, 2rem); }
+.page-head--stagger > * { grid-area: 1 / 1; }
+.page-head--stagger h1 { max-width: none; font-size: clamp(2.6rem, 9.4vw, 9.6rem); }
+.page-head--stagger h1 span { display: block; }
+.page-head--stagger h1 span + span { text-align: right; }
+.page-head--stagger p { max-width: 19rem; padding-bottom: 0.6rem; font-size: 1.125rem; }
+
+/* History: the record runs along the bottom of the photo */
+.page-head--timeline, .page-head--people { grid-template-columns: 1fr; gap: clamp(2.5rem, 5vw, 4.5rem); }
+
+/* Integrations: the platforms as a honeycomb */
+.page-head--logos { grid-template-columns: 1.45fr 1fr; align-items: center; }
+.logo-hexes { display: grid; grid-template-columns: repeat(6, 1fr); width: 100%; max-width: 31rem; justify-self: end; }
+.logo-hexes li { grid-column: span 2; display: grid; place-items: center; aspect-ratio: 0.866; margin: 0 3% -23%; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: var(--fill); }
+.logo-hexes li:first-child, .logo-hexes li:last-child { grid-column: 2 / span 2; }
+.logo-hexes li:last-child { margin-bottom: 0; }
+.logo-hexes img { width: 52%; height: 2.6rem; object-fit: contain; }
+
+/* Careers: the photo runs off the left edge, with the words beside it */
+.page-head--beside { grid-template-columns: 1fr 1fr; gap: 0; align-items: stretch; min-height: clamp(30rem, 78vh, 46rem); margin-top: calc(-1 * var(--header-height)); padding: 0; }
+.page-head--beside img { width: 100%; height: 100%; object-fit: cover; }
+.page-head--beside .page-head__copy { align-content: center; padding: calc(var(--header-height) + 2rem) var(--gutter) 2rem clamp(2rem, 5vw, 5rem); }
+.page-head--beside h1 { font-size: clamp(2.5rem, 5vw, 5rem); }
 
 /* Photo on the left, content on the right */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem clamp(2rem, 6vw, 6rem); align-items: center; }
@@ -63,7 +94,7 @@
 .logos ul { display: grid; grid-template-columns: repeat(6, auto); justify-content: space-between; gap: 1rem 1.5rem; }
 .logos li { display: flex; align-items: center; gap: 0.7rem; font-size: 0.9375rem; line-height: 1.25; color: var(--ink); font-weight: 600; }
 .logos img { width: auto; height: 1.9rem; max-width: 3.75rem; }
-[data-theme="dark"] :is(.logos, .integrations) img { filter: invert(1) brightness(1.6); }
+[data-theme="dark"] :is(.logos, .integrations, .logo-hexes) img { filter: invert(1) brightness(1.6); }
 .integrations { display: grid; }
 .integrations > li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1.5rem; align-items: center; padding-block: 1.5rem; border-top: 1px solid var(--line); }
 .integrations > li:first-child { padding-top: 0; border: 0; }
@@ -73,6 +104,14 @@
 .mini-logos { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 0.9rem; color: var(--ink); font-size: 0.9375rem; font-weight: 600; }
 .mini-logos li { display: flex; align-items: center; gap: 0.45rem; }
 .mini-logos img { width: 1.1rem; height: 1.1rem; }
+
+/* Opening statement on the home page: a whole section of large text */
+.preamble { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); padding-top: clamp(1rem, 3vw, 3rem); }
+.preamble h2 { color: var(--accent); font-size: 1.125rem; font-stretch: 100%; font-weight: 600; line-height: 1.3; letter-spacing: 0; }
+.preamble > div { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); justify-items: start; }
+.preamble__lead { color: var(--ink); font-size: clamp(1.5rem, 3.3vw, 3.125rem); font-weight: 600; font-stretch: 104%; line-height: 1.2; letter-spacing: -0.025em; }
+.preamble__lead + p { max-width: 46rem; margin-left: auto; font-size: clamp(1.125rem, 1.5vw, 1.3125rem); }
+.preamble .text-link { margin-left: max(0px, 100% - 46rem); }
 
 /* Work: frameless images. The first two are larger until a filter is used. */
 .work { padding-block: var(--section); }
@@ -90,7 +129,12 @@
 /* Soften bright screenshots on the dark page. */
 [data-theme="dark"] .shot__image--screen img { filter: brightness(0.9); }
 .shot { position: relative; }
-.shot__caption { position: absolute; left: 0.75rem; right: 0.75rem; bottom: 0.75rem; padding: 0.85rem 1.1rem; }
+/* The caption sits straight on the photo, over a tint and a blur that
+   both fade out upwards into it. White in both themes. */
+.shot__caption { position: absolute; inset: auto 0 0; padding: 6rem clamp(1.1rem, 1.8vw, 1.75rem) clamp(1.1rem, 1.6vw, 1.5rem); border-radius: 0 0 var(--radius) var(--radius); background: linear-gradient(0deg, rgb(10 12 16 / 0.8), rgb(10 12 16 / 0.68) 45%, rgb(10 12 16 / 0.26) 76%, transparent); color: rgb(255 255 255 / 0.88); pointer-events: none; }
+.shot__caption { isolation: isolate; }
+.shot__caption::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); -webkit-mask-image: linear-gradient(0deg, #000 35%, transparent); mask-image: linear-gradient(0deg, #000 35%, transparent); }
+.shot__caption :is(h3, a) { color: #fff; pointer-events: auto; }
 .shot h3 { font-size: 1.125rem; }
 .shot p { font-size: 0.9375rem; line-height: 1.4; }
 .work__note { margin-top: 2.5rem; font-size: 0.9375rem; }
@@ -169,13 +213,17 @@
 .link-list a { display: block; transition: color 0.2s var(--ease), padding-left 0.3s var(--ease); padding-block: 0.9rem; border-top: 1px solid var(--line); color: var(--ink); font-size: 1.25rem; font-weight: 600; text-decoration: none; }
 
 /* History */
-.timeline { display: grid; gap: clamp(2rem, 4vw, 3.5rem); }
+.timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem clamp(1.5rem, 3vw, 3rem); }
+.timeline li { position: relative; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.timeline li::before { content: ""; position: absolute; top: -0.3rem; left: 0; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--cyan); }
 .timeline__date { margin-bottom: 0.4rem; color: var(--accent); font-weight: 600; }
-.timeline h3 { margin-bottom: 0.6rem; font-size: clamp(1.625rem, 2.7vw, 2.375rem); }
+.timeline h2 { margin-bottom: 0.5rem; font-size: 1.5rem; font-stretch: 100%; line-height: 1.2; letter-spacing: -0.015em; }
 
 /* Closing call to action */
-.scene--cta { --veil-to: 0deg; }
+.scene--cta, .scene--rise { --veil-to: 0deg; }
 .scene--cta::after { background: linear-gradient(0deg, color-mix(in srgb, var(--paper) 88%, transparent) 10%, color-mix(in srgb, var(--paper) 68%, transparent) 55%, color-mix(in srgb, var(--paper) 22%, transparent)); }
+/* Headings that start high on the photo need the tint to reach the top. */
+.scene--rise::after { background: linear-gradient(0deg, color-mix(in srgb, var(--paper) 88%, transparent), color-mix(in srgb, var(--paper) 74%, transparent) 55%, color-mix(in srgb, var(--paper) 64%, transparent)); }
 .scene--cta { min-height: clamp(26rem, 62vh, 38rem); }
 .cta { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.25rem clamp(2rem, 6vw, 6rem); align-items: end; padding-block: clamp(3rem, 6vw, 5rem); font-size: 1.125rem; }
 .cta .button { margin-top: 1.25rem; }
@@ -184,9 +232,8 @@
 .cta--plain { padding: clamp(1.75rem, 5vw, 4.5rem); border-radius: clamp(1.25rem, 3vw, 2.5rem); background: var(--panel); }
 
 /* Board */
-.board { padding-bottom: var(--section); }
-.directors { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(2rem, 6vw, 6rem); }
-.director { display: grid; grid-template-columns: clamp(6rem, 11vw, 10rem) 1fr; gap: clamp(1.25rem, 2.5vw, 2.25rem); align-items: center; }
+.directors { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.director { padding: clamp(1.25rem, 2.2vw, 2rem); display: grid; grid-template-columns: clamp(6rem, 11vw, 10rem) 1fr; gap: clamp(1.25rem, 2.5vw, 2.25rem); align-items: center; }
 .director__mark { display: grid; place-items: center; aspect-ratio: 0.866; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: var(--navy); color: #fff; font-size: clamp(1.75rem, 3.4vw, 3rem); font-weight: 750; font-stretch: 116%; letter-spacing: -0.04em; }
 .director h2 { letter-spacing: -0.015em; font-stretch: 100%; font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.15; }
 .director__role { margin-block: 0.35rem 0.75rem; color: var(--accent); font-weight: 600; }
@@ -199,7 +246,7 @@
 .contact__intro { display: grid; align-content: start; gap: 1.1rem; font-size: 1.0625rem; }
 .contact__details { display: grid; gap: 0.5rem; color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
 .contact__details:empty { display: none; }
-.form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: start; align-self: start; padding: clamp(1.25rem, 2.5vw, 2.25rem); }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: start; align-self: start; }
 .form__wide { grid-column: 1 / -1; }
 .form .button { justify-self: start; }
 .form__status:empty { display: none; }
@@ -223,9 +270,13 @@
   .split__photo { aspect-ratio: 3 / 2; }
   /* Text spans the full width here, so tint from the bottom up instead. */
   .scene { --veil-to: 0deg; }
-  .scene:not(.scene--full)::before { -webkit-mask-image: linear-gradient(0deg, #000 30%, transparent 85%); mask-image: linear-gradient(0deg, #000 30%, transparent 85%); }
   .scene:not(.scene--full)::after { background: linear-gradient(0deg, color-mix(in srgb, var(--paper) 86%, transparent), color-mix(in srgb, var(--paper) 72%, transparent) 75%, color-mix(in srgb, var(--paper) 40%, transparent)); }
   .page-head { align-content: end; }
+  .page-head--index .page-head__copy, .page-head--logos, .timeline { grid-template-columns: 1fr; }
+  .page-head--stagger > * { grid-area: auto; }
+  .page-head--stagger h1 span + span { text-align: left; }
+  .page-head--stagger p { max-width: 34rem; padding: 0; }
+  .logo-hexes { max-width: 24rem; justify-self: center; margin-top: 1rem; }
   .scene__note { justify-self: start; }
   .logos ul { grid-template-columns: repeat(3, auto); }
   .shot { grid-column: span 6; }
@@ -240,6 +291,11 @@
 }
 @media (max-width: 52rem) {
   .contact { grid-template-columns: 1fr; }
+}
+@media (max-width: 48rem) {
+  .jump { grid-template-columns: 1fr; }
+  .page-head--beside { grid-template-columns: 1fr; grid-template-rows: 20rem auto; min-height: 0; }
+  .page-head--beside .page-head__copy { padding: 2rem var(--gutter) 1rem; }
 }
 @media (max-width: 40rem) {
   .shot, .form__wide { grid-column: 1 / -1; }

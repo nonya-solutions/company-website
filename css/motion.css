@@ -10,6 +10,10 @@ body, .site-header::before, .glass { transition: background-color 0.3s var(--eas
 
 /* On load: the headline stretches out, the honeycomb assembles, a signal runs along it */
 .hero h1, .page-head h1, .contact h1 { animation: widen 1.1s var(--ease) backwards; }
+.logo-hexes li { animation: hex-in 0.8s var(--ease) backwards; }
+.logo-hexes li:nth-child(n + 3) { animation-delay: 0.12s; }
+.logo-hexes li:last-child { animation-delay: 0.24s; }
+.jump { animation: rise 0.7s 0.15s var(--ease) backwards; }
 .hex { animation: hex-in 0.8s calc(0.1s + var(--i) * 0.09s) var(--ease) backwards; }
 .cable--pulse { animation: pulse 4.5s 1s linear infinite backwards; }
 .hero__copy > p, .hero__copy > div, .page-head p, .work__bar, .shot { animation: rise 0.7s var(--ease) backwards; }
