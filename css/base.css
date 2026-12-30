@@ -1,6 +1,9 @@
 /* Reset and element defaults. */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: var(--header-height); -webkit-text-size-adjust: 100%; }
+/* Hide scrollbars. Scrolling itself still works. */
+* { scrollbar-width: none; }
+::-webkit-scrollbar { display: none; }
 body { margin: 0; background: var(--paper); color: var(--body); font: 400 1rem/1.55 var(--font); -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
