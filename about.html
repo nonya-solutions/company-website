@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About us | Nonya Solutions</title>
+  <meta name="description" content="Nonya Solutions Co. Ltd is a Ugandan technology company delivering software, networks, cybersecurity and cloud services.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nonya Solutions">
+  <meta property="og:title" content="About us | Nonya Solutions">
+  <meta property="og:description" content="Nonya Solutions Co. Ltd is a Ugandan technology company delivering software, networks, cybersecurity and cloud services.">
+  <script>
+    /* Runs before first paint so the page never flashes the wrong theme. */
+    (function (root) {
+      var theme;
+      try { theme = localStorage.getItem("nonya-theme"); } catch (e) {}
+      root.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      root.classList.add("js");
+    })(document.documentElement);
+  </script>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="preload" href="assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__row">
+      <a class="brand" href="index.html" aria-label="Nonya Solutions, home">
+        <img src="assets/img/logo.webp" alt="" width="40" height="40">
+        <span>Nonya Solutions</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Main" data-menu>
+        <a href="services.html">Services</a>
+        <a href="work.html">Work</a>
+        <div class="submenu" data-submenu>
+          <button class="submenu__button is-current" type="button" aria-expanded="false" aria-controls="company-menu">Company<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
+          <div class="submenu__list" id="company-menu">
+            <a href="about.html" aria-current="page">About us</a>
+            <a href="history.html">Our history</a>
+            <a href="board.html">Board of directors</a>
+            <a href="integrations.html">Integrations</a>
+          </div>
+        </div>
+        <a href="careers.html">Careers</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="icon-button theme-toggle" type="button" aria-label="Switch theme" data-theme-toggle>
+        <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+        <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      </button>
+      <a class="button button--small site-header__cta" href="contact.html">Request a quote</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-button>Menu</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head container">
+      <h1>Building solutions with purpose</h1>
+      <p>A Ugandan technology company delivering software development, IT and networking, cybersecurity and cloud services to businesses, institutions and government.</p>
+    </section>
+
+    <section class="section container split split--top">
+      <img class="split__photo" src="assets/img/about.webp" width="1200" height="900" alt="Close-up of cables plugged into a network switch">
+      <div class="split__copy">
+        <h2>What we value</h2>
+        <div class="values">
+          <div><h3>Client-centred</h3><p>Your goals come first.</p></div>
+          <div><h3>Quality-driven</h3><p>We only hand over tested work.</p></div>
+          <div><h3>Practical</h3><p>We solve the real problem.</p></div>
+          <div><h3>Secure</h3><p>We work lawfully and carefully.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container company">
+      <h2>The company</h2>
+      <div class="company__text">
+        <p>We were set up to cover the whole of an organisation’s technology: software, managed IT, networks, cybersecurity, cloud and data-centre services, digital forensics, ICT equipment, data and automation, and training.</p>
+        <dl class="company__facts">
+          <div><dt>Registered name</dt><dd>Nonya Solutions Co. Ltd</dd></div>
+          <div><dt>Company type</dt><dd>Private, limited by shares</dd></div>
+          <div><dt>Incorporated</dt><dd>4 November 2026, Uganda</dd></div>
+          <div><dt>Registration number</dt><dd>80041118112290</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="container cta-wrap">
+      <div class="cta">
+        <h2>Meet the people behind it</h2>
+        <div>
+          <p>Two directors are accountable for the company and the work it delivers.</p>
+          <a class="button" href="board.html">Board of directors</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <div class="site-footer__about">
+      <a class="brand" href="index.html"><img src="assets/img/logo.webp" alt="" width="40" height="40"><span>Nonya Solutions</span></a>
+      <p>Software, networks and cybersecurity, built and supported in Uganda.</p>
+    </div>
+    <nav class="site-footer__nav" aria-label="Footer">
+      <div>
+        <h2>Services</h2>
+        <a href="services.html#software">Software</a>
+        <a href="services.html#networks">Networks</a>
+        <a href="services.html#security">Security</a>
+        <a href="work.html">Selected work</a>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <a href="about.html">About us</a>
+        <a href="history.html">Our history</a>
+        <a href="board.html">Board of directors</a>
+        <a href="integrations.html">Integrations</a>
+      </div>
+      <div>
+        <h2>Work with us</h2>
+        <a href="careers.html">Careers</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+    <p class="site-footer__legal">© 2026 Nonya Solutions Co. Ltd. Registered in Uganda. Photos from <a href="https://www.pexels.com">Pexels</a>.</p>
+  </footer>
+  <p class="wordmark" aria-hidden="true">Nonya</p>
+</body>
+</html>

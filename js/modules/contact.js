@@ -26,9 +26,9 @@ function renderDetails(list, { email, phone, whatsapp, address }) {
 
 function messageUrl({ email, whatsapp }, { name, email: replyTo, organisation, phone, service, message }) {
   const sender = [name, organisation, replyTo, phone].filter(Boolean).join("\n");
-  const body = `${service ? `Service: ${service}\n\n` : ""}${message}\n\n${sender}`;
+  const body = `${service ? `Subject: ${service}\n\n` : ""}${message}\n\n${sender}`;
   if (whatsapp) return `https://wa.me/${whatsapp}?text=${encodeURIComponent(body)}`;
-  if (email) return `mailto:${email}?subject=${encodeURIComponent(`Quote request: ${name}`)}&body=${encodeURIComponent(body)}`;
+  if (email) return `mailto:${email}?subject=${encodeURIComponent(`${service || "Quote request"}: ${name}`)}&body=${encodeURIComponent(body)}`;
   return null;
 }
 
@@ -37,6 +37,9 @@ export function initContact(contact) {
   const form = document.querySelector("[data-contact-form]");
   if (list) renderDetails(list, contact);
   if (!form) return;
+
+  // Links such as contact.html?topic=careers choose the subject.
+  if (new URLSearchParams(location.search).get("topic") === "careers") form.elements.service.value = "Careers";
 
   const status = form.querySelector("[data-status]");
   const submit = form.querySelector("[data-submit]");

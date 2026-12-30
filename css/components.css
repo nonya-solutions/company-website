@@ -25,7 +25,18 @@
 .site-header__row { display: flex; align-items: center; gap: 0.5rem; min-height: var(--header-height); }
 .site-nav { display: flex; align-items: center; gap: 1.75rem; margin-inline: 2.25rem auto; font-size: 0.9375rem; font-weight: 600; }
 .site-nav a { color: var(--ink); text-decoration: none; }
-.site-nav a:hover { color: var(--body); }
+.site-nav a:hover, .submenu__button:hover { color: var(--body); }
+.site-nav [aria-current="page"], .submenu__button.is-current { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.45em; }
+.submenu { position: relative; }
+.submenu__button { display: flex; align-items: center; gap: 0.2rem; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--ink); font-weight: inherit; cursor: pointer; }
+.submenu__button .icon { width: 1.1rem; height: 1.1rem; transition: transform 0.2s var(--ease); }
+.submenu__button[aria-expanded="true"] .icon { transform: rotate(180deg); }
+.submenu__list { display: grid; gap: 0.25rem; }
+.js .submenu__list { position: absolute; top: calc(100% + 0.25rem); left: -1.25rem; min-width: 14rem; padding: 0.6rem; border-radius: var(--radius); background: var(--fill); box-shadow: 0 1rem 2.5rem rgb(10 14 20 / 0.16); opacity: 0; visibility: hidden; transform: translateY(-0.4rem); transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), visibility 0.2s; }
+.js .submenu.is-open .submenu__list { opacity: 1; visibility: visible; transform: none; }
+.submenu__list a { padding: 0.6rem 0.75rem; }
+.text-link { color: var(--accent); font-weight: 600; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
+.text-link:hover { text-decoration-thickness: 2px; }
 .menu-button { display: none; min-height: 2.75rem; padding: 0 1.1rem; border: 0; border-radius: 99px; background: var(--fill); color: var(--ink); font-size: 0.9375rem; font-weight: 600; cursor: pointer; }
 
 .field label { display: block; margin-bottom: 0.4rem; color: var(--ink); font-size: 0.9375rem; font-weight: 600; }
@@ -45,7 +56,11 @@
   .js .menu-button { display: block; }
   .js .site-nav { display: none; }
   .js .site-nav.is-open { display: grid; gap: 0; }
-  .js .site-nav a { padding: 0.8rem 0; border-top: 1px solid var(--line); }
+  .js .site-nav > a { padding: 0.8rem 0; border-top: 1px solid var(--line); }
+  /* On phones the company pages are listed in the menu, not behind a button. */
+  .submenu__button { display: none; }
+  .js .submenu__list { position: static; padding: 0; gap: 0; background: none; box-shadow: none; opacity: 1; visibility: visible; transform: none; }
+  .js .submenu__list a { padding: 0.8rem 0; border-top: 1px solid var(--line); }
 }
 @media (max-width: 23rem) {
   .site-header__row { gap: 0.25rem; }

@@ -12,12 +12,12 @@ Then visit http://localhost:8000.
 
 ## Where things are
 
-- `index.html`: all page content
+- `*.html`: one file per page. The header and footer are repeated in each, so change them everywhere
 - `css/tokens.css`: colours (light and dark), type and spacing
 - `css/base.css`, `css/components.css`, `css/sections.css`: styles, general to specific
 - `css/motion.css`: animations
 - `js/config.js`: **contact details, fill in before publishing**
 - `js/modules/`: theme toggle, header, work filter, scroll animation and contact form
-- `assets/`: images and the Mona Sans font (SIL Open Font License). `work-*`, `service-*` and `about.webp` are from Pexels: photos 8837545, 442150, 5504455, 6963098, 9301248, 38246354, 5380664 and 2881224
+- `assets/`: images and the Mona Sans font (SIL Open Font License). Photos are from Pexels: 2881224, 5223887, 3541557, 37095097, 7864533, 442150, 9354303, 10845119, 39808538, 4199524 and 7662061. Files in `assets/logos` are trademarks of their owners
 
 To publish, upload the folder to any static host.

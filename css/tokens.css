@@ -14,13 +14,13 @@
   --line: #eaecef; /* borders: only on elements without a fill */
   --ink: #14171c;
   --body: #5a616c;
-  --action: #14171c;
-  --action-hover: #363b44;
+  --action: #10264f;
+  --action-hover: #1f3f7d;
   --on-action: #ffffff;
-  --accent: #14171c;
+  --accent: #0b7772;
   --focus: #0b9c95;
   --error: #b3261e;
-  /* Brand colours. Use sparingly: the logo, the signal line and hover states. */
+  /* Brand colours. Small touches only: buttons, active states, labels, a few hexagons. */
   --navy: #10264f;
   --cyan: #34d6d6;
   --panel: #f4f5f6;
@@ -46,12 +46,13 @@
   --line: #23272d;
   --ink: #f4f5f7;
   --body: #b7bcc5;
-  --action: #f4f5f7;
-  --action-hover: #d5d9df;
-  --on-action: #0f1114;
-  --accent: #f4f5f7;
+  --action: #34d6d6;
+  --action-hover: #7ce8e6;
+  --on-action: #06191a;
+  --accent: #34d6d6;
   --focus: #7ce8e6;
   --error: #ff9b91;
+  --navy: #1f4384;
   --panel: #181b20;
   --watermark: #191c21;
 }
