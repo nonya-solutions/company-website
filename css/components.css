@@ -1,9 +1,5 @@
 /* Reusable pieces: brand, header, buttons, chips, form fields. */
 .brand { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--ink); font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.015em; text-decoration: none; white-space: nowrap; }
-/* The header shows the N alone; the footer shows the full logo. */
-.brand__mark { flex: none; }
-.brand__mark .brand__stem { fill: var(--navy); }
-[data-theme="dark"] .brand__mark .brand__stem { fill: #fff; }
 /* In dark mode the logo sits on the ground colour instead of navy. */
 .brand__logo--dark, [data-theme="dark"] .brand__logo { display: none; }
 [data-theme="dark"] .brand__logo--dark { display: block; }

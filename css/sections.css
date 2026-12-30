@@ -85,10 +85,23 @@
 .page-head--beside .page-head__copy { align-content: center; padding: calc(var(--header-height) + 2rem) var(--gutter) 2rem clamp(2rem, 5vw, 5rem); }
 .page-head--beside h1 { font-size: clamp(2.5rem, 5vw, 5rem); }
 
-/* Photo on the left, content on the right */
+/* Graphic on the left, content on the right */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem clamp(2rem, 6vw, 6rem); align-items: center; }
 .split--flush { padding-top: 0; }
-.split__photo { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); }
+.split__art { display: grid; place-items: center; }
+/* Three stacked layers, drawn in the theme colours. Moves in motion.css. */
+.stack { width: 100%; max-width: 36rem; height: auto; overflow: visible; }
+.stack__layer { --face: color-mix(in srgb, var(--ink) 7%, var(--paper)); --edge: color-mix(in srgb, var(--ink) 15%, var(--paper)); --mark: var(--accent); }
+.stack__layer--mid { --face: color-mix(in srgb, var(--ink) 11%, var(--paper)); --edge: color-mix(in srgb, var(--ink) 20%, var(--paper)); }
+.stack__layer--top { --face: var(--navy); --edge: color-mix(in srgb, var(--navy) 65%, #000); --mark: var(--cyan); }
+[data-theme="dark"] .stack__layer--top { --face: #3a4250; --edge: #20252d; }
+.stack__face { fill: var(--face); }
+.stack__side { fill: var(--edge); }
+.stack__ring { fill: none; stroke: var(--mark); stroke-width: 1.5; vector-effect: non-scaling-stroke; opacity: 0; }
+.stack__icon { fill: none; stroke: var(--mark); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.stack__link { fill: none; stroke: color-mix(in srgb, var(--ink) 18%, transparent); stroke-width: 1.5; }
+.stack__pulse { fill: none; stroke: var(--cyan); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 16 184; stroke-dashoffset: -30; }
+.stack__node { fill: var(--cyan); }
 .split__copy { display: grid; gap: 1.5rem; font-size: 1.125rem; }
 
 /* Integration logos: single-colour on the home page, inverted in dark mode */
@@ -133,10 +146,6 @@
 .shot { grid-column: span 4; }
 .shot__image { aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; background: var(--fill); }
 .shot__image img { width: 100%; height: 100%; object-fit: cover; }
-.shot__image--screen { padding: 9% 0 0 9%; }
-.shot__image--screen img { width: 210%; max-width: none; height: auto; border-radius: 0.5rem 0 0 0; }
-/* Soften bright screenshots on the dark page. */
-[data-theme="dark"] .shot__image--screen img { filter: brightness(0.9); }
 .shot { position: relative; }
 /* The caption sits straight on the photo, over a tint and a blur that
    both fade out upwards into it. White in both themes. */
@@ -277,7 +286,7 @@
 @media (max-width: 60rem) {
   .hero, .page-head, .split, .company, .cta, .section__head { grid-template-columns: 1fr; }
   .hero__art svg { max-width: 30rem; max-height: none; margin-inline: auto; }
-  .split__photo { aspect-ratio: 3 / 2; }
+  .stack { max-width: 26rem; }
   /* Text spans the full width here, so tint from the bottom up instead. */
   .scene { --veil-to: 0deg; }
   .scene:not(.scene--full)::after { background: linear-gradient(0deg, color-mix(in srgb, var(--paper) 86%, transparent), color-mix(in srgb, var(--paper) 72%, transparent) 75%, color-mix(in srgb, var(--paper) 40%, transparent)); }

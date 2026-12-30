@@ -23,6 +23,14 @@ body, .site-header::before, .glass { transition: background-color 0.3s var(--eas
 .shot { animation-delay: calc(0.26s + var(--i, 0) * 0.05s); }
 .is-filtered .shot { animation: none; }
 
+/* Home page layers: they drift apart and back, each sends out a ring, and signals climb */
+@keyframes hover-layer { from { transform: translateY(calc((var(--i) - 1) * 7px)); } to { transform: translateY(calc((var(--i) - 1) * -13px)); } }
+@keyframes ring { 0% { opacity: 0; transform: scale(0.35); } 25% { opacity: 0.7; } 70%, 100% { opacity: 0; transform: scale(1); } }
+@keyframes climb { from { stroke-dashoffset: 16; } 60%, to { stroke-dashoffset: -100; } }
+.stack__layer { animation: hover-layer 3.6s ease-in-out infinite alternate; }
+.stack__ring { animation: ring 4.2s calc(var(--i) * 0.7s) ease-out infinite backwards; }
+.stack__pulse { animation: climb 2.8s calc(var(--i) * 0.7s + var(--n) * 0.45s) ease-in-out infinite backwards; }
+
 /* On scroll: see js/modules/motion.js */
 .reveal { opacity: 0; transform: translateY(1.75rem); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease), background-color 0.3s var(--ease); }
 .reveal.is-visible { opacity: 1; transform: none; }
@@ -38,7 +46,6 @@ body, .site-header::before, .glass { transition: background-color 0.3s var(--eas
 .hex--line { transition: stroke 0.4s var(--ease); }
 .service__title { transition: font-stretch 0.5s var(--ease), color 0.3s var(--ease); }
 .shot__image img { transition: transform 0.6s var(--ease); }
-.shot__image--screen img { transform-origin: 0 0; }
 .button:active, .chip:active, .icon-button:active { transform: scale(0.97); }
 @media (hover: hover) {
   .shot:hover .shot__image img { transform: scale(1.05); }
