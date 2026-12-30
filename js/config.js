@@ -1,8 +1,9 @@
 /* Company contact details, shown on the contact page.
-   Blank entries are left off the page. The contact form uses WhatsApp
-   when it is set, otherwise email. The floating WhatsApp button uses it too. */
+   Blank entries are left off the page. The contact form shows a
+   button for each of WhatsApp and email that is set. The floating WhatsApp
+   button uses the number too. */
 export const contact = {
-  email: "isaacmuwonge76@gmail.com",
+  email: "info@thenonya.com",
   phone: "+256 754 014061",
   whatsapp: "256754014061",  // digits only, with country code
   address: "Kavule, Makerere, Kampala",

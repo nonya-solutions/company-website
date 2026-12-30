@@ -278,7 +278,7 @@
 .choice input:checked + span { background: var(--ink); color: var(--paper); }
 .choice input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
 .form__wide { grid-column: 1 / -1; }
-.form .button { justify-self: start; }
+.form__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .form__status:empty { display: none; }
 
 /* Footer */

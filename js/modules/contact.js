@@ -26,12 +26,11 @@ function renderDetails(list, { email, phone, whatsapp, address }) {
   }
 }
 
-function messageUrl({ email, whatsapp }, { name, email: replyTo, service, message }) {
+function messageUrl(channel, { email, whatsapp }, { name, email: replyTo, service, message }) {
   const sender = [name, replyTo].join("\n");
   const body = `${service ? `About: ${service}\n\n` : ""}${message}\n\n${sender}`;
-  if (whatsapp) return `https://wa.me/${whatsapp}?text=${encodeURIComponent(body)}`;
-  if (email) return `mailto:${email}?subject=${encodeURIComponent(`${service || "New enquiry"}: ${name}`)}&body=${encodeURIComponent(body)}`;
-  return null;
+  if (channel === "whatsapp") return `https://wa.me/${whatsapp}?text=${encodeURIComponent(body)}`;
+  return `mailto:${email}?subject=${encodeURIComponent(`${service || "New enquiry"}: ${name}`)}&body=${encodeURIComponent(body)}`;
 }
 
 export function initContact(contact) {
@@ -44,9 +43,11 @@ export function initContact(contact) {
   if (new URLSearchParams(location.search).get("topic") === "careers") form.elements.service.value = "Careers";
 
   const status = form.querySelector("[data-status]");
-  const submit = form.querySelector("[data-submit]");
-  const channel = contact.whatsapp ? "WhatsApp" : "email";
-  submit.textContent = contact.whatsapp ? "Send on WhatsApp" : "Send by email";
+  // Each button sends one way. Drop any whose contact detail is blank.
+  const buttons = [...form.querySelectorAll("[data-submit]")].filter((button) => {
+    if (!contact[button.value]) button.remove();
+    return contact[button.value];
+  });
 
   const validate = (input) => {
     const error = input.value.trim() && input.validity.valid ? "" : ERRORS[input.name];
@@ -69,13 +70,13 @@ export function initContact(contact) {
     if (invalid.length) return invalid[0].focus();
 
     const values = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, v.trim()]));
-    const url = messageUrl(contact, values);
-    if (!url) {
+    const channel = (event.submitter ?? buttons[0])?.value;
+    if (!channel) {
       status.textContent = "We can’t take messages here yet. Please check back soon.";
       console.warn("Contact form: set an email or WhatsApp number in js/config.js.");
       return;
     }
-    status.textContent = `Opening ${channel}. Press send there to finish.`;
-    window.location.href = url;
+    status.textContent = `Opening ${channel === "whatsapp" ? "WhatsApp" : "your email app"}. Press send there to finish.`;
+    window.location.href = messageUrl(channel, contact, values);
   });
 }
