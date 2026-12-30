@@ -87,14 +87,19 @@
 .split__photo { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); }
 .split__copy { display: grid; gap: 1.5rem; font-size: 1.125rem; }
 
-/* Integration logos: single-colour, inverted in dark mode */
+/* Integration logos: single-colour on the home page, inverted in dark mode */
 .logos { display: grid; gap: 1.75rem; padding-bottom: clamp(3.5rem, 7vw, 6rem); }
 .logos__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; }
 .logos h2 { font-size: 1.125rem; font-stretch: 100%; font-weight: 600; line-height: 1.3; letter-spacing: 0; }
 .logos ul { display: grid; grid-template-columns: repeat(6, auto); justify-content: space-between; gap: 1rem 1.5rem; }
 .logos li { display: flex; align-items: center; gap: 0.7rem; font-size: 0.9375rem; line-height: 1.25; color: var(--ink); font-weight: 600; }
 .logos img { width: auto; height: 1.9rem; max-width: 3.75rem; }
-[data-theme="dark"] :is(.logos, .integrations, .logo-hexes) img { filter: invert(1) brightness(1.6); }
+[data-theme="dark"] .logos img { filter: invert(1) brightness(1.6); }
+/* The integrations page uses each brand's own colours. MikroTik's logo is only ever
+   black or white, and AWS has white lettering on dark backgrounds. */
+[data-theme="dark"] :is(.integrations, .logo-hexes) img[src$="mikrotik.svg"] { filter: invert(1); }
+[data-theme="dark"] :is(.integrations, .logo-hexes) img[src$="aws.svg"] { content: url("../assets/logos/color/aws-dark.svg"); }
+.logo-hexes .logo-hexes__mtn { background: #ffcb05; }
 .integrations { display: grid; }
 .integrations > li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1.5rem; align-items: center; padding-block: 1.5rem; border-top: 1px solid var(--line); }
 .integrations > li:first-child { padding-top: 0; border: 0; }
