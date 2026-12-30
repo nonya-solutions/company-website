@@ -10,9 +10,7 @@
 .hex--navy { fill: var(--navy); }
 .hex__stem { fill: #fff; }
 .hex__stroke { fill: var(--cyan); }
-[data-theme="dark"] .hex--navy { fill: #f4f5f7; }
-[data-theme="dark"] .hex__stem { fill: #10264f; }
-[data-theme="dark"] .hex__stroke { fill: #12a5a0; }
+[data-theme="dark"] .hex--navy { fill: var(--ground); }
 .hex--plain { fill: var(--fill); }
 .hex--plain + .hex__icon { stroke: var(--accent); }
 .hex--line { fill: none; stroke: var(--line); stroke-width: 1.5; }

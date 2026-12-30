@@ -1,14 +1,23 @@
 /* Reusable pieces: brand, header, buttons, chips, form fields. */
 .brand { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--ink); font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.015em; text-decoration: none; white-space: nowrap; }
-/* A near-white logo replaces the navy one in dark mode. */
-.brand__logo--light, [data-theme="dark"] .brand__logo { display: none; }
-[data-theme="dark"] .brand__logo--light { display: block; }
+/* In dark mode the logo sits on the ground colour instead of navy. */
+.brand__logo--dark, [data-theme="dark"] .brand__logo { display: none; }
+[data-theme="dark"] .brand__logo--dark { display: block; }
+.brand__ground { fill: var(--ground); }
+.brand__stem { fill: #fff; }
+.brand__accent { fill: var(--cyan); }
 
+/* Buttons, strongest first: the default for the main action on a page,
+   --soft beside it, --quiet for going to another page, then .text-link. */
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.5rem 1.5rem; border: 0; border-radius: 99px; background: var(--action); color: var(--on-action); font-size: 0.9375rem; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 0.15s var(--ease), box-shadow 0.15s var(--ease); }
 .button:hover { background: var(--action-hover); }
 .button--small { min-height: 2.75rem; padding-inline: 1.25rem; }
-.button--quiet { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
-.button--quiet:hover { box-shadow: none; background: var(--fill); }
+.button--soft { background: var(--ground); color: var(--ink); }
+.button--soft:hover { background: var(--ground); box-shadow: inset 0 0 0 99px color-mix(in srgb, var(--ink) 7%, transparent); }
+.button--quiet { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 13%, transparent); }
+.button--quiet:hover { background: var(--ground); box-shadow: none; }
+.arrow { flex: none; width: 1.15em; height: 1.15em; margin-left: 0.55em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.25s var(--ease); }
+a:hover > .arrow { transform: translateX(0.25em); }
 .button-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
 .icon-button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; transition: background-color 0.15s var(--ease); }
@@ -38,8 +47,8 @@
 .js .submenu__list { position: absolute; top: calc(100% + 0.25rem); left: -1.25rem; min-width: 14rem; padding: 0.6rem; border-radius: var(--radius); background: var(--fill); box-shadow: 0 1rem 2.5rem rgb(10 14 20 / 0.16); opacity: 0; visibility: hidden; transform: translateY(-0.4rem); transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), visibility 0.2s; }
 .js .submenu.is-open .submenu__list { opacity: 1; visibility: visible; transform: none; }
 .submenu__list a { padding: 0.6rem 0.75rem; }
-.text-link { color: var(--accent); font-weight: 600; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
-.text-link:hover { text-decoration-thickness: 2px; }
+.text-link { display: inline-flex; align-items: center; color: var(--accent); font-weight: 600; text-decoration: none; }
+.text-link:hover { text-decoration: underline; text-underline-offset: 0.3em; }
 .menu-button { display: none; min-height: 2.75rem; padding: 0 1.1rem; border: 0; border-radius: 99px; background: var(--fill); color: var(--ink); font-size: 0.9375rem; font-weight: 600; cursor: pointer; }
 
 .field label { display: block; margin-bottom: 0.4rem; color: var(--ink); font-size: 0.9375rem; font-weight: 600; }
