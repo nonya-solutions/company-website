@@ -25,9 +25,7 @@ body, .site-header::before, .glass { transition: background-color 0.3s var(--eas
 .art-flow:nth-of-type(odd) { animation-delay: -1.2s; }
 .art-ping { animation: art-ping 2.4s ease-out infinite; }
 .art-ping--lock { animation-name: art-lock-ping; animation-duration: 5s; }
-.art-stars { animation: art-blink 2.8s ease-in-out infinite alternate; }
-.art-orbit { animation: art-orbit 6s ease-in-out infinite alternate; }
-.art-beam { animation: art-beam 0.9s linear infinite; }
+.art-orbit { animation: art-orbit 9s linear infinite; }
 .art-shackle { transform-box: fill-box; transform-origin: 100% 100%; animation: art-shackle 5s var(--ease) infinite; }
 .art-wifi path { animation: art-wifi 2.8s ease-in-out infinite; }
 .art-wifi path:nth-child(2) { animation-delay: 0.2s; }
@@ -38,9 +36,7 @@ body, .site-header::before, .glass { transition: background-color 0.3s var(--eas
 @keyframes art-flow { to { stroke-dashoffset: -100; } }
 @keyframes art-ping { from { opacity: 0.8; r: 16px; } 70%, to { opacity: 0; r: 40px; } }
 @keyframes art-lock-ping { 0%, 38% { opacity: 0; r: 40px; } 42% { opacity: 0.8; } 70%, to { opacity: 0; r: 72px; } }
-@keyframes art-blink { to { opacity: 0.25; } }
-@keyframes art-orbit { from { transform: rotate(-17deg); } to { transform: rotate(17deg); } }
-@keyframes art-beam { to { stroke-dashoffset: -12; } }
+@keyframes art-orbit { to { transform: rotate(360deg); } }
 @keyframes art-shackle { 0%, 24% { transform: translateY(-9px) rotate(16deg); } 38%, 90% { transform: none; } to { transform: translateY(-9px) rotate(16deg); } }
 @keyframes art-wifi { 0%, 60%, to { opacity: 1; } 30% { opacity: 0.25; } }
 @keyframes art-check { 0%, 30% { stroke-dashoffset: 10; } 46%, 92% { stroke-dashoffset: 0; } to { stroke-dashoffset: 10; } }
@@ -78,7 +74,7 @@ body, .site-header::before, .glass { transition: background-color 0.3s var(--eas
 .button:active, .chip:active, .icon-button:active { transform: scale(0.97); }
 @media (hover: hover) {
   .shot:hover .shot__image img { transform: scale(1.05); }
-  .service:hover .service__title { font-stretch: 122%; color: var(--accent); }
+  .service:hover .service__title { font-stretch: 122%; }
   .service:hover .hex--line { stroke: color-mix(in srgb, var(--accent) 45%, transparent); }
 }
 

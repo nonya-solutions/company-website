@@ -60,7 +60,8 @@ a:hover > .arrow { transform: translateX(0.25em); }
 .js .submenu.is-open .submenu__list { opacity: 1; visibility: visible; transform: none; }
 .submenu__list a { padding: 0.6rem 0.75rem; border-radius: var(--radius-small); transition: background-color 0.15s var(--ease); }
 .submenu__list a:hover { background: color-mix(in srgb, var(--ink) 9%, transparent); }
-.text-link { display: inline-flex; align-items: center; color: var(--accent); font-weight: 600; text-decoration: none; }
+.text-link .arrow { color: var(--accent); }
+.text-link { display: inline-flex; align-items: center; color: var(--ink); font-weight: 600; text-decoration: none; }
 .text-link:hover { text-decoration: underline; text-underline-offset: 0.3em; }
 .menu-button { display: none; min-height: 2.75rem; padding: 0 1.1rem; border: 0; border-radius: 99px; background: var(--fill); color: var(--ink); font-size: 0.9375rem; font-weight: 600; cursor: pointer; }
 

@@ -22,7 +22,8 @@
   --accent: #0b7772;
   --focus: #0b9c95;
   --error: #b3261e;
-  /* Brand colours. Small touches only: buttons, active states, labels, a few hexagons. */
+  /* Brand colours, used sparingly: the logo, the main button, the active menu item
+     and one small accent per graphic. Everything else is neutral. */
   --navy: #10264f;
   --cyan: #34d6d6;
   --panel: #f4f5f6;
