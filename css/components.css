@@ -92,3 +92,10 @@ a:hover > .arrow { transform: translateX(0.25em); }
   .site-header .brand { gap: 0.4rem; font-size: 0.9375rem; }
   .menu-button { padding-inline: 0.8rem; font-size: 0.875rem; }
 }
+
+/* Floating WhatsApp button, round, in the app’s green */
+.whatsapp { position: fixed; right: max(1.25rem, env(safe-area-inset-right)); bottom: max(1.25rem, env(safe-area-inset-bottom)); z-index: 5; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(#5ff777, #08bd2a); box-shadow: 0 8px 24px rgb(8 30 20 / 0.24); transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease); }
+.whatsapp svg { width: 32px; height: 32px; fill: #fff; }
+.whatsapp:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgb(8 30 20 / 0.32); }
+.whatsapp:active { transform: scale(0.95); }
+.whatsapp:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
