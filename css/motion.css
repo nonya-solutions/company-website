@@ -2,7 +2,7 @@
 @keyframes rise { from { opacity: 0; transform: translateY(1.5rem); } }
 @keyframes icon-in { from { opacity: 0; transform: rotate(-90deg) scale(0.5); } }
 
-body, .site-header { transition: background-color 0.3s var(--ease), color 0.3s var(--ease); }
+body, .site-header::before, .glass { transition: background-color 0.3s var(--ease), color 0.3s var(--ease); }
 
 @keyframes hex-in { from { opacity: 0; transform: scale(0.4) rotate(-30deg); } }
 @keyframes pulse { from { stroke-dashoffset: 14; } to { stroke-dashoffset: -100; } }
@@ -23,21 +23,28 @@ body, .site-header { transition: background-color 0.3s var(--ease), color 0.3s v
 .reveal { opacity: 0; transform: translateY(1.75rem); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease), background-color 0.3s var(--ease); }
 .reveal.is-visible { opacity: 1; transform: none; }
 
+/* Scene photos ease back slightly as the page scrolls past them. */
+@keyframes drift { from { transform: scale(1.14); } to { transform: scale(1); } }
+@supports (animation-timeline: view()) {
+  .scene__photo { animation: drift linear both; animation-timeline: view(); }
+}
+
 /* On interaction */
 .theme-toggle .icon { animation: icon-in 0.4s var(--ease); }
-.service h3 { transition: font-stretch 0.5s var(--ease), color 0.3s var(--ease); }
+.hex--line { transition: stroke 0.4s var(--ease); }
+.service__title { transition: font-stretch 0.5s var(--ease), color 0.3s var(--ease); }
 .shot__image img { transition: transform 0.6s var(--ease); }
 .shot__image--screen img { transform-origin: 0 0; }
 .button:active, .chip:active, .icon-button:active { transform: scale(0.97); }
 @media (hover: hover) {
   .shot:hover .shot__image img { transform: scale(1.05); }
-  .service:hover h3 { font-stretch: 122%; color: var(--accent); }
+  .service:hover .service__title { font-stretch: 122%; color: var(--accent); }
+  .service:hover .hex--line { stroke: color-mix(in srgb, var(--accent) 45%, transparent); }
 }
 
 /* Filtering: cards glide to their new places where view transitions exist */
 /* Pages cross-fade into each other where the browser supports it. */
 @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
-.site-header { view-transition-name: site-header; }
 ::view-transition-group(*) { animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }

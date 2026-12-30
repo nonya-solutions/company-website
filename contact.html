@@ -62,14 +62,24 @@
   </header>
 
   <main id="main">
-    <section class="contact-page" id="contact">
-      <div class="container contact">
+    <section class="scene scene--head scene--full scene--blur contact-page" id="contact" data-theme="dark">
+      <img class="scene__photo" src="assets/img/wide-desk.webp" width="2000" height="1370" fetchpriority="high" alt="">
+      <div class="scene__content container contact">
         <div class="contact__intro">
           <h1>Request a precise quote</h1>
           <p>Tell us what you need and we’ll reply with a clear, itemised proposal, usually within 1–2 business days.</p>
+          <div>
+            <h2>Helpful to include</h2>
+            <ul class="ticks">
+              <li>What isn’t working today</li>
+              <li>Who will use the system, and roughly how many people</li>
+              <li>Where the work is</li>
+              <li>When you need it, and any budget limit</li>
+            </ul>
+          </div>
           <ul class="contact__details" data-contact-details></ul>
         </div>
-        <form class="form" data-contact-form novalidate>
+        <form class="glass form" data-contact-form novalidate>
           <div class="field">
             <label for="name">Full name</label>
             <input id="name" name="name" autocomplete="name" required>
@@ -110,6 +120,18 @@
           <noscript><p class="form__wide">This form needs JavaScript turned on.</p></noscript>
         </form>
       </div>
+    </section>
+    <section class="section container block">
+      <div class="section__head">
+        <h2>What happens next</h2>
+        <p>You won’t be asked to commit to anything until you’ve seen the full cost.</p>
+      </div>
+      <ul class="items items--four">
+        <li><h3>1. We read it</h3><p>One of us reads your message and replies, usually within 1–2 business days.</p></li>
+        <li><h3>2. We talk</h3><p>A short call or visit to understand the problem and answer your questions.</p></li>
+        <li><h3>3. We quote</h3><p>A clear, itemised proposal that shows the scope, the stages and the cost.</p></li>
+        <li><h3>4. You decide</h3><p>Take your time and ask for changes. We start once you’re happy with it.</p></li>
+      </ul>
     </section>
   </main>
 

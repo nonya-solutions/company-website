@@ -21,7 +21,13 @@ export function initFilter(root) {
   chips.forEach((chip) => chip.addEventListener("click", () => {
     chips.forEach((other) => other.setAttribute("aria-pressed", String(other === chip)));
     const update = () => show(chip.dataset.filter);
-    if (document.startViewTransition) document.startViewTransition(update);
-    else update();
+    if (!document.startViewTransition) return update();
+    // Named only while cards move, to keep the header above them. A permanent
+    // name would stop the header's glass blur from seeing the page behind it.
+    const header = document.querySelector(".site-header");
+    header.style.viewTransitionName = "site-header";
+    document.startViewTransition(update).finished.finally(() => {
+      header.style.viewTransitionName = "";
+    });
   }));
 }
