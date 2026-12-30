@@ -12,7 +12,7 @@
 .hex--line { fill: none; stroke: var(--line); stroke-width: 1.5; }
 .hex__icon { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .hex--cyan + .hex__icon { stroke: #041016; }
-.hex--light + .hex__icon { stroke: var(--cyan); }
+.hex--light + .hex__icon { stroke: #fff; }
 .cable { fill: none; stroke: var(--line); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
 .cable--pulse { stroke: var(--cyan); stroke-width: 5; stroke-dasharray: 14 86; }
 
@@ -31,6 +31,9 @@
 .shot__image--blue { background: #d9e6fb; }
 .shot__image--navy { background: var(--navy); }
 .shot__image--sand { background: #f3e9d8; }
+/* Soften bright screenshots on the dark page. */
+[data-theme="dark"] .shot__image--screen { background: #24606b; }
+[data-theme="dark"] .shot__image--screen img { filter: brightness(0.9); }
 .shot h3 { margin-top: 1rem; font-size: 1.125rem; }
 .shot p { margin-top: 0.2rem; }
 .work__note { margin-top: 2.5rem; font-size: 0.9375rem; }
@@ -41,7 +44,7 @@
 }
 
 /* Services: a navy panel in both themes */
-.panel { margin-inline: clamp(0rem, 1.4vw, 1.25rem); padding-block: var(--section); border-radius: clamp(1.25rem, 3vw, 2.5rem); background: var(--navy); color: #b9c6dd; }
+.panel { margin-inline: clamp(0rem, 1.4vw, 1.25rem); padding-block: var(--section); border-radius: clamp(1.25rem, 3vw, 2.5rem); background: var(--panel); color: #b9c6dd; }
 .panel h2, .panel h3 { color: #fff; }
 .service { display: grid; grid-template-columns: 1.35fr 1.2fr clamp(8rem, 14vw, 13rem); gap: 1.5rem clamp(1.5rem, 4vw, 4rem); align-items: center; padding-block: clamp(1.75rem, 3vw, 2.75rem); border-top: 1px solid rgb(255 255 255 / 0.08); }
 .service h3 { font-size: clamp(2.5rem, 6vw, 5.75rem); font-weight: 700; font-stretch: 90%; line-height: 1; letter-spacing: -0.035em; }
@@ -87,7 +90,7 @@
 .site-footer__legal { grid-column: 1 / -1; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: 0.875rem; }
 
 /* Oversized name, cut off by the end of the page */
-.wordmark { height: 0.62em; overflow: hidden; color: var(--fill); font-size: 27vw; font-weight: 800; font-stretch: 125%; line-height: 0.8; letter-spacing: -0.05em; text-align: center; white-space: nowrap; user-select: none; }
+.wordmark { height: 0.62em; overflow: hidden; color: var(--watermark); font-size: 27vw; font-weight: 800; font-stretch: 125%; line-height: 0.8; letter-spacing: -0.05em; text-align: center; white-space: nowrap; user-select: none; }
 
 @media (max-width: 60rem) {
   .hero { grid-template-columns: 1fr; }

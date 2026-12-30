@@ -22,6 +22,8 @@
   --error: #b3261e;
   --navy: #10264f;
   --cyan: #34d6d6;
+  --panel: #10264f;
+  --watermark: #eff2f5;
 
   --font: "Mona Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --display: clamp(2.4rem, 12.4vw, 7rem);
@@ -35,17 +37,21 @@
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* Dark: every surface shares the logo's navy hue, lighter as it rises. */
 [data-theme="dark"] {
   color-scheme: dark;
-  --paper: #0a0d13;
-  --fill: #1a202b;
-  --line: #1c222d;
-  --ink: #f2f4f7;
-  --body: #a3adbc;
-  --action: #00d4c8;
-  --action-hover: #5ce6dd;
+  --paper: #0a1120;
+  --fill: #1c2a45;
+  --line: #22304b;
+  --ink: #f3f6fb;
+  --body: #b6c2d6;
+  --action: #34d6d6;
+  --action-hover: #7ce8e6;
   --on-action: #041016;
-  --accent: #2fdcd2;
-  --focus: #00d4c8;
+  --accent: #34d6d6;
+  --focus: #7ce8e6;
   --error: #ff9b91;
+  --navy: #2b529c;
+  --panel: #14213d;
+  --watermark: #142039;
 }
