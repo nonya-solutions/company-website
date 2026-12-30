@@ -8,8 +8,11 @@ export function initFilter(root) {
     item.style.viewTransitionName = `shot-${i}`;
   });
 
+  const grid = root.querySelector(".shots");
+
   const show = (tag) => {
     root.classList.add("is-filtered"); // stops the load animation replaying
+    grid.classList.toggle("is-mosaic", tag === "all");
     items.forEach((item) => {
       item.hidden = tag !== "all" && !item.dataset.tags.split(" ").includes(tag);
     });

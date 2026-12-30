@@ -3,12 +3,19 @@
 @keyframes phone-in { from { transform: translateY(35%); } }
 @keyframes icon-in { from { opacity: 0; transform: rotate(-90deg) scale(0.5); } }
 
-body, .section--subtle, .service, .site-header { transition: background-color 0.3s var(--ease), color 0.3s var(--ease), border-color 0.2s; }
+body, .site-header { transition: background-color 0.3s var(--ease), color 0.3s var(--ease); }
 
-/* On load: the hero, then the work grid */
-.hero > *, .work__bar, .shot { animation: rise 0.7s var(--ease) backwards; }
-.hero > :nth-child(2) { animation-delay: 0.08s; }
-.hero > :nth-child(3) { animation-delay: 0.16s; }
+@keyframes hex-in { from { opacity: 0; transform: scale(0.4) rotate(-30deg); } }
+@keyframes pulse { from { stroke-dashoffset: 14; } to { stroke-dashoffset: -100; } }
+@keyframes widen { from { font-stretch: 75%; opacity: 0; } }
+
+/* On load: the headline stretches out, the honeycomb assembles, a signal runs along it */
+.hero h1 { animation: widen 1.1s var(--ease) backwards; }
+.hex { animation: hex-in 0.8s calc(0.1s + var(--i) * 0.09s) var(--ease) backwards; }
+.cable--pulse { animation: pulse 4.5s 1s linear infinite backwards; }
+.hero__copy > p, .hero__copy > div, .work__bar, .shot { animation: rise 0.7s var(--ease) backwards; }
+.hero__copy > p { animation-delay: 0.15s; }
+.hero__copy > div { animation-delay: 0.25s; }
 .work__bar { animation-delay: 0.22s; }
 .shot { animation-delay: calc(0.26s + var(--i, 0) * 0.05s); }
 .is-filtered .shot { animation: none; }
@@ -16,15 +23,19 @@ body, .section--subtle, .service, .site-header { transition: background-color 0.
 /* On scroll: see js/modules/motion.js */
 .reveal { opacity: 0; transform: translateY(1.75rem); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease), background-color 0.3s var(--ease); }
 .reveal.is-visible { opacity: 1; transform: none; }
-.product__visual.is-visible .stage__phone { animation: phone-in 1.1s 0.2s var(--ease) backwards; }
+.stage.is-visible .stage__phone { animation: phone-in 1.1s 0.2s var(--ease) backwards; }
 
 /* On interaction */
 .theme-toggle .icon { animation: icon-in 0.4s var(--ease); }
+.service h3 { transition: font-stretch 0.5s var(--ease), color 0.3s var(--ease); }
+.service__photo { transition: transform 0.6s var(--ease); }
 .shot__image img { transition: transform 0.6s var(--ease); }
 .shot__image--screen img { transform-origin: 0 0; }
 .button:active, .chip:active, .icon-button:active { transform: scale(0.97); }
 @media (hover: hover) {
   .shot:hover .shot__image img { transform: scale(1.05); }
+  .service:hover h3 { font-stretch: 122%; color: var(--cyan); }
+  .service:hover .service__photo { transform: scale(1.08) rotate(4deg); }
 }
 
 /* Filtering: cards glide to their new places where view transitions exist */

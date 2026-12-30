@@ -10,10 +10,8 @@
 :root {
   color-scheme: light;
   --paper: #ffffff;
-  --subtle: #f5f7f9;
   --fill: #eff2f5;
-  --line: #e3e7ec;
-  --field-line: #858e9b;
+  --line: #e9edf1; /* borders: only on elements without a fill */
   --ink: #0c1830;
   --body: #566072;
   --action: #0c1830;
@@ -22,10 +20,12 @@
   --accent: #0b7f7a;
   --focus: #0b9c95;
   --error: #b3261e;
+  --navy: #10264f;
+  --cyan: #34d6d6;
 
   --font: "Mona Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --display: clamp(2.5rem, 5.4vw, 4.25rem);
-  --heading: clamp(1.75rem, 3vw, 2.5rem);
+  --display: clamp(2.4rem, 12.4vw, 7rem);
+  --heading: clamp(2.125rem, 4.9vw, 4.25rem);
 
   --gutter: clamp(1.25rem, 5vw, 4.5rem);
   --section: clamp(4rem, 8vw, 7rem);
@@ -38,10 +38,8 @@
 [data-theme="dark"] {
   color-scheme: dark;
   --paper: #0a0d13;
-  --subtle: #10141c;
   --fill: #1a202b;
-  --line: #242b38;
-  --field-line: #6b7688;
+  --line: #1c222d;
   --ink: #f2f4f7;
   --body: #a3adbc;
   --action: #00d4c8;

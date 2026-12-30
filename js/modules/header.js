@@ -1,13 +1,8 @@
-/* Sticky header border and the small-screen menu. */
+/* The small-screen menu. */
 export function initHeader() {
-  const header = document.querySelector("[data-header]");
   const button = document.querySelector("[data-menu-button]");
   const menu = document.querySelector("[data-menu]");
-  if (!header || !button || !menu) return;
-
-  const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
+  if (!button || !menu) return;
 
   const setOpen = (open) => {
     menu.classList.toggle("is-open", open);

@@ -31,7 +31,7 @@
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header" data-header>
+  <header class="site-header">
     <div class="container site-header__row">
       <a class="brand" href="#top" aria-label="Nonya Solutions, home">
         <img src="assets/img/logo.webp" alt="" width="40" height="40">
@@ -55,11 +55,30 @@
 
   <main id="main">
     <section class="hero container">
-      <h1>Connecting ideas to working technology</h1>
-      <p>We build software, install networks and Starlink, and look after the systems that organisations depend on.</p>
-      <div class="button-row">
-        <a class="button" href="#contact">Request a quote</a>
-        <a class="button button--quiet" href="#services">Our services</a>
+      <div class="hero__copy">
+        <h1>Connecting ideas to working technology</h1>
+        <p>We build software, install networks and Starlink, and look after the systems that organisations depend on.</p>
+        <div class="button-row">
+          <a class="button" href="#contact">Request a quote</a>
+          <a class="button button--quiet" href="#services">Our services</a>
+        </div>
+      </div>
+      <div class="hero__art">
+        <svg viewBox="16 0 568 698" role="img" aria-label="Honeycomb of photos: a team at laptops, network cabling, satellite dishes and code on a screen">
+          <defs>
+            <path id="hex" d="M-12.1 -93.0Q0.0 -100.0 12.1 -93.0L74.5 -57.0Q86.6 -50.0 86.6 -36.0L86.6 36.0Q86.6 50.0 74.5 57.0L12.1 93.0Q0.0 100.0 -12.1 93.0L-74.5 57.0Q-86.6 50.0 -86.6 36.0L-86.6 -36.0Q-86.6 -50.0 -74.5 -57.0Z"/>
+            <clipPath id="hex-clip"><use href="#hex"/></clipPath>
+          </defs>
+            <g transform="translate(300 110)"><g class="hex" style="--i:1"><image href="assets/img/work-operations.webp" x="-100" y="-100" width="200" height="200" preserveAspectRatio="xMidYMid slice" clip-path="url(#hex-clip)"/></g></g>
+            <g transform="translate(484 110)"><g class="hex" style="--i:2"><use href="#hex" class="hex--line"/><path class="hex__icon" transform="translate(-36 -36) scale(3)" d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></g></g>
+            <g transform="translate(208 269)"><g class="hex" style="--i:1"><use href="#hex" class="hex--navy"/><path fill="#fff" d="M-38-44h22v88h-22z"/><path fill="#34d6d6" d="M16-44h22v88H16zM-16-44 16 12v32l-32-56z"/></g></g>
+            <g transform="translate(392 269)"><g class="hex" style="--i:3"><image href="assets/img/work-campus.webp" x="-100" y="-100" width="200" height="200" preserveAspectRatio="xMidYMid slice" clip-path="url(#hex-clip)"/></g></g>
+            <g transform="translate(116 428)"><g class="hex" style="--i:2"><use href="#hex" class="hex--cyan"/><path class="hex__icon" transform="translate(-36 -36) scale(3)" d="M2 9a15 15 0 0 1 20 0M5.5 12.8a10 10 0 0 1 13 0M9 16.5a5 5 0 0 1 6 0M12 20h.01"/></g></g>
+            <g transform="translate(300 428)"><g class="hex" style="--i:3"><image href="assets/img/work-starlink.webp" x="-100" y="-100" width="200" height="200" preserveAspectRatio="xMidYMid slice" clip-path="url(#hex-clip)"/></g></g>
+            <g transform="translate(484 428)"><g class="hex" style="--i:5"><use href="#hex" class="hex--navy hex--light"/><path class="hex__icon" transform="translate(-36 -36) scale(3)" d="m12 3 8 3v6c0 4.5-3.2 7.5-8 9-4.8-1.5-8-4.5-8-9V6zM9 12l2 2 4-4"/></g></g>
+            <g transform="translate(208 587)"><g class="hex" style="--i:4"><image href="assets/img/work-security.webp" x="-100" y="-100" width="200" height="200" preserveAspectRatio="xMidYMid slice" clip-path="url(#hex-clip)"/></g></g>
+          <path class="cable" d="M24.2 375 116 322l92 53 91.8-53V216l92-53 91.8 53 91.8-53V57"/><path class="cable cable--pulse" pathLength="100" d="M24.2 375 116 322l92 53 91.8-53V216l92-53 91.8 53 91.8-53V57"/>
+        </svg>
       </div>
     </section>
 
@@ -73,9 +92,9 @@
           <button class="chip" type="button" data-filter="security" aria-pressed="false">Security</button>
         </div>
       </div>
-      <ul class="shots">
+      <ul class="shots is-mosaic">
         <li class="shot" data-tags="software">
-          <div class="shot__image"><img src="assets/img/work-operations.webp" width="960" height="720" alt="Three colleagues working at laptops around a table"></div>
+          <div class="shot__image"><img src="assets/img/work-operations.webp" width="1280" height="853" alt="Three colleagues working at laptops around a table"></div>
           <h3>Operations management platform</h3>
           <p>A web app for operations, reporting and team workflows.</p>
         </li>
@@ -118,7 +137,7 @@
       <p class="work__note">Projects shown with stock photos are representative engagements. NonyFi screens show sample data.</p>
     </section>
 
-    <section class="section section--subtle" id="services">
+    <section class="panel" id="services">
       <div class="container">
         <div class="section__head">
           <h2>Technology built and supported end to end</h2>
@@ -126,49 +145,56 @@
         </div>
         <div class="services">
           <article class="service">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
-            <h3>Software development</h3>
-            <p>Web and mobile applications built around your workflows, with documentation and support after go-live.</p>
-            <ul><li>Custom web and mobile applications</li><li>Clear scopes and itemised deliverables</li><li>Testing before handover</li></ul>
+            <h3>Software</h3>
+            <div class="service__text">
+              <p>Web and mobile applications built around your workflows, with documentation and support after go-live.</p>
+              <ul><li>Custom web and mobile applications</li><li>Clear scopes and itemised deliverables</li><li>Testing before handover</li></ul>
+            </div>
+            <img class="service__photo" src="assets/img/service-software.webp" width="640" height="640" loading="lazy" alt="A presenter at a whiteboard talking to a colleague">
           </article>
           <article class="service">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.8a10 10 0 0 1 13 0M9 16.5a5 5 0 0 1 6 0M12 20h.01"/></svg>
-            <h3>IT and network infrastructure</h3>
-            <p>Reliable networks your teams can depend on every day, designed, installed and documented.</p>
-            <ul><li>Structured cabling and fibre</li><li>Wi-Fi design and deployment</li><li>Starlink installation and integration</li></ul>
+            <h3>Networks</h3>
+            <div class="service__text">
+              <p>Reliable networks your teams can depend on every day, designed, installed and documented.</p>
+              <ul><li>Structured cabling and fibre</li><li>Wi-Fi design and deployment</li><li>Starlink installation and integration</li></ul>
+            </div>
+            <img class="service__photo" src="assets/img/service-networks.webp" width="640" height="640" loading="lazy" alt="A hand sorting labelled cables in a network rack">
           </article>
           <article class="service">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 3v6c0 4.5-3.2 7.5-8 9-4.8-1.5-8-4.5-8-9V6zM9 12l2 2 4-4"/></svg>
-            <h3>Cybersecurity</h3>
-            <p>Understand where you are exposed, harden the systems that matter most and get help when something goes wrong.</p>
-            <ul><li>Security assessments and audits</li><li>Penetration testing</li><li>Forensics and incident support</li></ul>
+            <h3>Security</h3>
+            <div class="service__text">
+              <p>Understand where you are exposed, harden the systems that matter most and get help when something goes wrong.</p>
+              <ul><li>Security assessments and audits</li><li>Penetration testing</li><li>Forensics and incident support</li></ul>
+            </div>
+            <img class="service__photo" src="assets/img/service-security.webp" width="640" height="640" loading="lazy" alt="A monitor filled with system output">
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section container product" id="nonyfi">
-      <div class="product__copy">
-        <p class="product__name"><img src="assets/img/nonyfi.svg" alt="" width="28" height="28">NonyFi, our own product</p>
-        <h2>Turn a MikroTik router into a WiFi business</h2>
-        <p>Cafés, hostels, shops and neighbourhood providers use NonyFi to sell internet by the hour, day or month.</p>
-        <ul>
-          <li>Customers pay with MTN or Airtel Mobile Money</li>
-          <li>Withdraw to a phone or a bank</li>
-          <li>Free to start, with a commission on sales and no monthly fee</li>
-        </ul>
-        <a class="button" href="https://hotspot.bvrdesign.africa">Visit NonyFi</a>
-      </div>
-      <div class="product__visual">
-        <div class="stage">
-          <img class="stage__dashboard" src="assets/img/dashboard.webp" width="1600" height="860" loading="lazy" alt="The NonyFi dashboard, showing net sales, voucher sales, balance and a week of revenue">
-          <img class="stage__phone" src="assets/img/portal.webp" width="448" height="937" loading="lazy" alt="A NonyFi WiFi login page on a phone, with a voucher field and packages to buy">
+    <section class="section container" id="nonyfi">
+      <div class="section__head">
+        <div>
+          <p class="product__name"><img src="assets/img/nonyfi.svg" alt="" width="28" height="28">NonyFi, our own product</p>
+          <h2>Turn a MikroTik router into a WiFi business</h2>
         </div>
-        <p class="stage__caption">The owner’s dashboard and the customer’s login page.</p>
+        <div class="product__intro">
+          <p>Cafés, hostels, shops and neighbourhood providers use NonyFi to sell internet by the hour, day or month.</p>
+          <a class="button" href="https://hotspot.bvrdesign.africa">Visit NonyFi</a>
+        </div>
       </div>
+      <div class="stage">
+        <div class="stage__screen"><img src="assets/img/dashboard.webp" width="1600" height="860" loading="lazy" alt="The NonyFi dashboard, showing net sales, voucher sales, balance and a week of revenue"></div>
+        <img class="stage__phone" src="assets/img/portal.webp" width="448" height="937" loading="lazy" alt="A NonyFi WiFi login page on a phone, with a voucher field and packages to buy">
+      </div>
+      <ul class="facts">
+        <li><strong>Mobile Money built in.</strong> Customers pay with MTN or Airtel.</li>
+        <li><strong>Withdraw your way.</strong> Send earnings to a phone or a bank.</li>
+        <li><strong>Free to start.</strong> Commission on sales, no monthly fee.</li>
+      </ul>
     </section>
 
-    <section class="section section--subtle" id="process">
+    <section class="section process" id="process">
       <div class="container">
         <div class="section__head">
           <h2>Precise from first conversation to handover</h2>
@@ -185,19 +211,17 @@
 
     <section class="section container about" id="about">
       <h2>Building solutions with purpose</h2>
-      <div class="about__text">
-        <p>Nonya Solutions Co. Ltd is a Ugandan technology company delivering software development, IT and networking, cybersecurity and cloud services to businesses, institutions and government.</p>
-        <div class="values">
-          <div><h3>Client-centred</h3><p>Your goals come first.</p></div>
-          <div><h3>Quality-driven</h3><p>We only hand over tested work.</p></div>
-          <div><h3>Practical</h3><p>We solve the real problem.</p></div>
-          <div><h3>Secure</h3><p>We work lawfully and carefully.</p></div>
-        </div>
-      </div>
+      <p class="about__statement">Nonya Solutions Co. Ltd is a Ugandan technology company delivering software development, IT and networking, cybersecurity and cloud services to businesses, institutions and government.</p>
       <img class="about__photo" src="assets/img/about.webp" width="1920" height="1000" loading="lazy" alt="Two colleagues talking across a table with their laptops open">
+      <div class="values">
+        <div><h3>Client-centred</h3><p>Your goals come first.</p></div>
+        <div><h3>Quality-driven</h3><p>We only hand over tested work.</p></div>
+        <div><h3>Practical</h3><p>We solve the real problem.</p></div>
+        <div><h3>Secure</h3><p>We work lawfully and carefully.</p></div>
+      </div>
     </section>
 
-    <section class="section section--subtle" id="contact">
+    <section class="section" id="contact">
       <div class="container contact">
         <div class="contact__intro">
           <h2>Request a precise quote</h2>
@@ -262,5 +286,6 @@
     </nav>
     <p class="site-footer__legal">© 2026 Nonya Solutions Co. Ltd. Registered in Uganda. Photos from <a href="https://www.pexels.com">Pexels</a>.</p>
   </footer>
+  <p class="wordmark" aria-hidden="true">Nonya</p>
 </body>
 </html>

@@ -18,6 +18,6 @@ Then visit http://localhost:8000.
 - `css/motion.css`: animations
 - `js/config.js`: **contact details, fill in before publishing**
 - `js/modules/`: theme toggle, header, work filter, scroll animation and contact form
-- `assets/`: images and the Mona Sans font (SIL Open Font License). `work-*.webp` and `about.webp` are from Pexels: photos 8837545, 442150, 5504455, 6963098 and 7993903
+- `assets/`: images and the Mona Sans font (SIL Open Font License). `work-*`, `service-*` and `about.webp` are from Pexels: photos 8837545, 442150, 5504455, 6963098, 9301248, 38246354, 5380664 and 7993903
 
 To publish, upload the folder to any static host.

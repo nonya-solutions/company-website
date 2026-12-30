@@ -5,7 +5,7 @@
 .button:hover { background: var(--action-hover); }
 .button--small { min-height: 2.75rem; padding-inline: 1.25rem; }
 .button--quiet { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
-.button--quiet:hover { background: transparent; box-shadow: inset 0 0 0 1px var(--field-line); }
+.button--quiet:hover { box-shadow: none; background: var(--fill); }
 .button-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
 .icon-button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; transition: background-color 0.15s var(--ease); }
@@ -21,8 +21,7 @@
 .chip:hover { color: var(--ink); }
 .chip[aria-pressed="true"] { background: var(--fill); color: var(--ink); }
 
-.site-header { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid transparent; transition: border-color 0.2s; }
-.site-header.is-scrolled { border-color: var(--line); }
+.site-header { position: sticky; top: 0; z-index: 10; background: var(--paper); }
 .site-header__row { display: flex; align-items: center; gap: 0.5rem; min-height: var(--header-height); }
 .site-nav { display: flex; align-items: center; gap: 1.75rem; margin-inline: 2.25rem auto; font-size: 0.9375rem; font-weight: 600; }
 .site-nav a { color: var(--ink); text-decoration: none; }
@@ -30,9 +29,10 @@
 .menu-button { display: none; min-height: 2.75rem; padding: 0 1.1rem; border: 0; border-radius: 99px; background: var(--fill); color: var(--ink); font-size: 0.9375rem; font-weight: 600; cursor: pointer; }
 
 .field label { display: block; margin-bottom: 0.4rem; color: var(--ink); font-size: 0.9375rem; font-weight: 600; }
-.field input, .field select, .field textarea { display: block; width: 100%; min-height: 3rem; padding: 0.7rem 0.9rem; border: 1px solid var(--field-line); border-radius: var(--radius-small); background: var(--paper); color: var(--ink); }
+.field input, .field select, .field textarea { display: block; width: 100%; min-height: 3rem; padding: 0.7rem 0.9rem; border: 0; border-radius: var(--radius-small); background: var(--fill); color: var(--ink); }
 .field textarea { resize: vertical; }
-.field [aria-invalid="true"] { border-color: var(--error); }
+.field ::placeholder { color: var(--body); opacity: 1; }
+.field [aria-invalid="true"] { box-shadow: inset 0 0 0 1.5px var(--error); }
 .field__hint { font-weight: 400; color: var(--body); }
 .field__error { color: var(--error); font-size: 0.875rem; }
 .field__error:not(:empty) { margin-top: 0.35rem; }
