@@ -13,10 +13,11 @@ Then visit http://localhost:8000.
 ## Where things are
 
 - `index.html`: all page content
-- `css/tokens.css`: colours, type and spacing
+- `css/tokens.css`: colours (light and dark), type and spacing
 - `css/base.css`, `css/components.css`, `css/sections.css`: styles, general to specific
+- `css/motion.css`: animations
 - `js/config.js`: **contact details, fill in before publishing**
-- `js/modules/`: header, tabs and contact form
-- `assets/`: images and the Mona Sans font (SIL Open Font License)
+- `js/modules/`: theme toggle, header, work filter, scroll animation and contact form
+- `assets/`: images and the Mona Sans font (SIL Open Font License). `work-*.webp` and `about.webp` are from Pexels: photos 8837545, 442150, 5504455, 6963098 and 7993903
 
 To publish, upload the folder to any static host.

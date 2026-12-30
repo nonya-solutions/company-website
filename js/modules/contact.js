@@ -2,7 +2,7 @@
    the visitor's email app with the message already written. */
 const ERRORS = {
   name: "Enter your name.",
-  reply: "Enter an email or phone number so we can reply.",
+  email: "Enter an email address, like jane@company.com.",
   message: "Tell us briefly what you need.",
 };
 
@@ -24,10 +24,11 @@ function renderDetails(list, { email, phone, whatsapp, address }) {
   }
 }
 
-function messageUrl({ email, whatsapp }, { name, reply, message }) {
-  const body = `${message}\n\n${name}\n${reply}`;
+function messageUrl({ email, whatsapp }, { name, email: replyTo, organisation, phone, service, message }) {
+  const sender = [name, organisation, replyTo, phone].filter(Boolean).join("\n");
+  const body = `${service ? `Service: ${service}\n\n` : ""}${message}\n\n${sender}`;
   if (whatsapp) return `https://wa.me/${whatsapp}?text=${encodeURIComponent(body)}`;
-  if (email) return `mailto:${email}?subject=${encodeURIComponent(`New project: ${name}`)}&body=${encodeURIComponent(body)}`;
+  if (email) return `mailto:${email}?subject=${encodeURIComponent(`Quote request: ${name}`)}&body=${encodeURIComponent(body)}`;
   return null;
 }
 
@@ -43,7 +44,7 @@ export function initContact(contact) {
   submit.textContent = `Continue in ${channel}`;
 
   const validate = (input) => {
-    const error = input.value.trim() ? "" : ERRORS[input.name];
+    const error = input.value.trim() && input.validity.valid ? "" : ERRORS[input.name];
     const note = form.querySelector(`#${input.id}-error`);
     note.textContent = error;
     input.setAttribute("aria-invalid", String(Boolean(error)));
@@ -51,7 +52,7 @@ export function initContact(contact) {
     return !error;
   };
 
-  const inputs = [...form.querySelectorAll("input, textarea")];
+  const inputs = [...form.querySelectorAll("[required]")];
   inputs.forEach((input) => input.addEventListener("input", () => {
     if (input.getAttribute("aria-invalid") === "true") validate(input);
   }));
