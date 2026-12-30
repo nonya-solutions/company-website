@@ -10,20 +10,21 @@
 :root {
   color-scheme: light;
   --paper: #ffffff;
-  --fill: #eff2f5;
-  --line: #e9edf1; /* borders: only on elements without a fill */
-  --ink: #0c1830;
-  --body: #566072;
-  --action: #0c1830;
-  --action-hover: #2b3a58;
+  --fill: #f1f2f4;
+  --line: #eaecef; /* borders: only on elements without a fill */
+  --ink: #14171c;
+  --body: #5a616c;
+  --action: #14171c;
+  --action-hover: #363b44;
   --on-action: #ffffff;
-  --accent: #0b7f7a;
+  --accent: #14171c;
   --focus: #0b9c95;
   --error: #b3261e;
+  /* Brand colours. Use sparingly: the logo, the signal line and hover states. */
   --navy: #10264f;
   --cyan: #34d6d6;
-  --panel: #10264f;
-  --watermark: #eff2f5;
+  --panel: #f4f5f6;
+  --watermark: #f1f2f4;
 
   --font: "Mona Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --display: clamp(2.4rem, 12.4vw, 7rem);
@@ -37,21 +38,20 @@
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* Dark: every surface shares the logo's navy hue, lighter as it rises. */
+/* Dark: neutral surfaces, lighter as they rise. */
 [data-theme="dark"] {
   color-scheme: dark;
-  --paper: #0a1120;
-  --fill: #1c2a45;
-  --line: #22304b;
-  --ink: #f3f6fb;
-  --body: #b6c2d6;
-  --action: #34d6d6;
-  --action-hover: #7ce8e6;
-  --on-action: #041016;
-  --accent: #34d6d6;
+  --paper: #0f1114;
+  --fill: #23272e;
+  --line: #23272d;
+  --ink: #f4f5f7;
+  --body: #b7bcc5;
+  --action: #f4f5f7;
+  --action-hover: #d5d9df;
+  --on-action: #0f1114;
+  --accent: #f4f5f7;
   --focus: #7ce8e6;
   --error: #ff9b91;
-  --navy: #2b529c;
-  --panel: #14213d;
-  --watermark: #142039;
+  --panel: #181b20;
+  --watermark: #191c21;
 }

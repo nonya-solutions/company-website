@@ -32,7 +32,7 @@ body, .site-header { transition: background-color 0.3s var(--ease), color 0.3s v
 .button:active, .chip:active, .icon-button:active { transform: scale(0.97); }
 @media (hover: hover) {
   .shot:hover .shot__image img { transform: scale(1.05); }
-  .service:hover h3 { font-stretch: 122%; color: var(--cyan); }
+  .service:hover h3 { font-stretch: 122%; }
   .service:hover .service__photo { transform: scale(1.08) rotate(4deg); }
 }
 
