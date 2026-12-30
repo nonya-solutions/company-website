@@ -65,53 +65,35 @@
     <section class="contact-page" id="contact">
       <div class="container contact">
         <div class="contact__intro">
-          <h1>Request a precise quote</h1>
-          <p>Tell us what you need and we’ll reply with a clear, itemised proposal, usually within 1–2 business days.</p>
-          <div>
-            <h2>Helpful to include</h2>
-            <ul class="ticks">
-              <li>What isn’t working today</li>
-              <li>Who will use the system, and roughly how many people</li>
-              <li>Where the work is</li>
-              <li>When you need it, and any budget limit</li>
-            </ul>
-          </div>
+          <h1>Let’s talk</h1>
+          <p>Tell us what you need in your own words, and don’t worry about technical terms. One of us will write back, usually within 1–2 business days.</p>
           <ul class="contact__details" data-contact-details></ul>
         </div>
         <form class="form" data-contact-form novalidate>
           <div class="field">
-            <label for="name">Full name</label>
+            <label for="name">Your name</label>
             <input id="name" name="name" autocomplete="name" required>
             <p class="field__error" id="name-error"></p>
           </div>
           <div class="field">
-            <label for="email">Email</label>
+            <label for="email">Your email</label>
             <input id="email" name="email" type="email" autocomplete="email" required>
             <p class="field__error" id="email-error"></p>
           </div>
-          <div class="field">
-            <label for="organisation">Organisation <span class="field__hint">(optional)</span></label>
-            <input id="organisation" name="organisation" autocomplete="organization">
-          </div>
-          <div class="field">
-            <label for="phone">Phone <span class="field__hint">(optional)</span></label>
-            <input id="phone" name="phone" type="tel" autocomplete="tel">
-          </div>
+          <fieldset class="choices form__wide">
+            <legend>What can we help with?</legend>
+            <div>
+              <label class="choice"><input type="radio" name="service" value="A website or app"><span>A website or app</span></label>
+              <label class="choice"><input type="radio" name="service" value="Internet or Wi-Fi"><span>Internet or Wi-Fi</span></label>
+              <label class="choice"><input type="radio" name="service" value="Starlink"><span>Starlink</span></label>
+              <label class="choice"><input type="radio" name="service" value="Security"><span>Keeping things secure</span></label>
+              <label class="choice"><input type="radio" name="service" value="Something else"><span>Something else</span></label>
+              <label class="choice"><input type="radio" name="service" value="Careers"><span>Joining your team</span></label>
+            </div>
+          </fieldset>
           <div class="field form__wide">
-            <label for="service">Subject <span class="field__hint">(optional)</span></label>
-            <select id="service" name="service">
-              <option value="">Select a subject</option>
-              <option>Software development</option>
-              <option>IT and network infrastructure</option>
-              <option>Starlink installation</option>
-              <option>Cybersecurity</option>
-              <option>Multiple or not sure</option>
-              <option>Careers</option>
-            </select>
-          </div>
-          <div class="field form__wide">
-            <label for="message">What do you need?</label>
-            <textarea id="message" name="message" rows="5" placeholder="The project, location, timeline and any constraints" required></textarea>
+            <label for="message">Tell us a little about it</label>
+            <textarea id="message" name="message" rows="5" placeholder="For example: we run three shops and want one way to track sales" required></textarea>
             <p class="field__error" id="message-error"></p>
           </div>
           <button class="button form__wide" type="submit" data-submit>Write the message</button>
@@ -128,7 +110,7 @@
       <ul class="items items--four">
         <li><h3>1. We read it</h3><p>One of us reads your message and replies, usually within 1–2 business days.</p></li>
         <li><h3>2. We talk</h3><p>A short call or visit to understand the problem and answer your questions.</p></li>
-        <li><h3>3. We quote</h3><p>A clear, itemised proposal that shows the scope, the stages and the cost.</p></li>
+        <li><h3>3. We quote</h3><p>A written quote that shows what we’ll do and what each part costs.</p></li>
         <li><h3>4. You decide</h3><p>Take your time and ask for changes. We start once you’re happy with it.</p></li>
       </ul>
     </section>

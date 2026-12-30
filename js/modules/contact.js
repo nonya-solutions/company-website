@@ -3,32 +3,34 @@
 const ERRORS = {
   name: "Enter your name.",
   email: "Enter an email address, like jane@company.com.",
-  message: "Tell us briefly what you need.",
+  message: "Tell us a little about what you need.",
 };
 
 function renderDetails(list, { email, phone, whatsapp, address }) {
   const items = [
-    email && { text: email, href: `mailto:${email}` },
-    phone && { text: phone, href: `tel:${phone.replace(/[^\d+]/g, "")}` },
-    whatsapp && { text: "Chat on WhatsApp", href: `https://wa.me/${whatsapp}` },
-    address && { text: address },
+    whatsapp && { label: "WhatsApp", text: "Start a chat", href: `https://wa.me/${whatsapp}` },
+    phone && { label: "Call", text: phone, href: `tel:${phone.replace(/[^\d+]/g, "")}` },
+    email && { label: "Email", text: email, href: `mailto:${email}` },
+    address && { label: "Visit", text: address },
   ].filter(Boolean);
 
-  for (const { text, href } of items) {
+  for (const { label, text, href } of items) {
     const li = document.createElement("li");
+    const name = document.createElement("span");
     const el = document.createElement(href ? "a" : "span");
+    name.textContent = label;
     if (href) el.href = href;
     el.textContent = text;
-    li.append(el);
+    li.append(name, el);
     list.append(li);
   }
 }
 
-function messageUrl({ email, whatsapp }, { name, email: replyTo, organisation, phone, service, message }) {
-  const sender = [name, organisation, replyTo, phone].filter(Boolean).join("\n");
-  const body = `${service ? `Subject: ${service}\n\n` : ""}${message}\n\n${sender}`;
+function messageUrl({ email, whatsapp }, { name, email: replyTo, service, message }) {
+  const sender = [name, replyTo].join("\n");
+  const body = `${service ? `About: ${service}\n\n` : ""}${message}\n\n${sender}`;
   if (whatsapp) return `https://wa.me/${whatsapp}?text=${encodeURIComponent(body)}`;
-  if (email) return `mailto:${email}?subject=${encodeURIComponent(`${service || "Quote request"}: ${name}`)}&body=${encodeURIComponent(body)}`;
+  if (email) return `mailto:${email}?subject=${encodeURIComponent(`${service || "New enquiry"}: ${name}`)}&body=${encodeURIComponent(body)}`;
   return null;
 }
 
@@ -44,7 +46,7 @@ export function initContact(contact) {
   const status = form.querySelector("[data-status]");
   const submit = form.querySelector("[data-submit]");
   const channel = contact.whatsapp ? "WhatsApp" : "email";
-  submit.textContent = `Continue in ${channel}`;
+  submit.textContent = contact.whatsapp ? "Send on WhatsApp" : "Send by email";
 
   const validate = (input) => {
     const error = input.value.trim() && input.validity.valid ? "" : ERRORS[input.name];
