@@ -28,6 +28,26 @@
 .hex__stroke { fill: var(--cyan); }
 [data-theme="dark"] .hex--navy { fill: var(--ground); }
 .hex--plain { fill: var(--fill); }
+/* Animated graphics inside the honeycomb. Fixed colours: they sit on their own fills. */
+.hex--cyan, .art-cyan { fill: #34d6d6; }
+.hex--teal { fill: #0b5f66; }
+.hex--blue { fill: #1d4a96; }
+.art-navy { fill: #10264f; }
+.art-white { fill: #fff; }
+.art-dots, .art-stars, .art-link, .art-flow, .art-beam, .art-strut, .art-shackle, .art-key { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; }
+.art-dots { stroke-width: 5; opacity: 0.55; }
+.art-stars { stroke-width: 3.5; }
+.art-bars path { fill: #34d6d6; }
+.art-bars path:nth-child(even) { fill: #fff; }
+.art-link { opacity: 0.3; }
+.art-flow { stroke: #7ce8e6; stroke-width: 4; stroke-dasharray: 22 100; stroke-dashoffset: 22; }
+.art-ping, .art-halo { fill: none; stroke: #34d6d6; stroke-width: 2; }
+.art-ping { opacity: 0; }
+.art-halo { opacity: 0.4; }
+.art-panel { fill: #7ce8e6; }
+.art-beam { stroke: #7ce8e6; stroke-dasharray: 5 7; }
+.art-shackle { stroke-width: 8; }
+.art-key { stroke: #10264f; stroke-width: 8; }
 .hex--plain + .hex__icon { stroke: var(--accent); }
 .hex--line { fill: none; stroke: var(--line); stroke-width: 1.5; }
 .hex__icon { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
