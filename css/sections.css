@@ -65,7 +65,11 @@
 .page-head--stagger p { max-width: 19rem; padding-bottom: 0.6rem; font-size: 1.125rem; }
 
 /* History: the record runs along the bottom of the photo */
-.page-head--timeline, .page-head--people { grid-template-columns: 1fr; gap: clamp(2.5rem, 5vw, 4.5rem); }
+.page-head--timeline { grid-template-columns: 1fr; gap: clamp(2.5rem, 5vw, 4.5rem); }
+
+/* Board: the heading on the left, each director as an open row on the right */
+.page-head--people { grid-template-columns: 1fr 1.2fr; gap: 3rem clamp(2.5rem, 7vw, 7rem); align-items: center; }
+.page-head--people .page-head__copy p { max-width: 24rem; }
 
 /* Integrations: the platforms as a honeycomb */
 .page-head--logos { grid-template-columns: 1.45fr 1fr; align-items: center; }
@@ -237,11 +241,12 @@
 .cta--plain { padding: clamp(1.75rem, 5vw, 4.5rem); border-radius: clamp(1.25rem, 3vw, 2.5rem); background: var(--panel); }
 
 /* Board */
-.directors { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.director { padding: clamp(1.25rem, 2.2vw, 2rem); display: grid; grid-template-columns: clamp(6rem, 11vw, 10rem) 1fr; gap: clamp(1.25rem, 2.5vw, 2.25rem); align-items: center; }
-.director__mark { display: grid; place-items: center; aspect-ratio: 0.866; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: var(--navy); color: #fff; font-size: clamp(1.75rem, 3.4vw, 3rem); font-weight: 750; font-stretch: 116%; letter-spacing: -0.04em; }
-.director h2 { letter-spacing: -0.015em; font-stretch: 100%; font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.15; }
-.director__role { margin-block: 0.35rem 0.75rem; color: var(--accent); font-weight: 600; }
+.director { display: grid; grid-template-columns: 4.25rem 1fr; gap: clamp(1.25rem, 2vw, 2rem); align-items: start; padding-block: clamp(2rem, 3.5vw, 3rem); }
+.director + .director { border-top: 1px solid var(--line); }
+.director__mark { display: grid; place-items: center; aspect-ratio: 0.866; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: var(--fill); color: var(--ink); font-size: 1.25rem; font-weight: 700; font-stretch: 112%; letter-spacing: -0.03em; }
+.director h2 { font-size: clamp(1.625rem, 2.7vw, 2.5rem); font-stretch: 104%; line-height: 1.1; letter-spacing: -0.025em; }
+.director__role { margin-block: 0.5rem 0.9rem; color: var(--accent); font-weight: 600; }
+.director__role + p { max-width: 32rem; font-size: 1.0625rem; }
 
 /* Contact */
 .contact { padding-block: clamp(2rem, 5vw, 4.5rem); }
@@ -270,13 +275,14 @@
 .wordmark { height: 0.62em; overflow: hidden; color: var(--watermark); font-size: 27vw; font-weight: 800; font-stretch: 125%; line-height: 0.8; letter-spacing: -0.05em; text-align: center; white-space: nowrap; user-select: none; }
 
 @media (max-width: 60rem) {
-  .hero, .page-head, .split, .company, .cta, .section__head, .directors { grid-template-columns: 1fr; }
+  .hero, .page-head, .split, .company, .cta, .section__head { grid-template-columns: 1fr; }
   .hero__art svg { max-width: 30rem; max-height: none; margin-inline: auto; }
   .split__photo { aspect-ratio: 3 / 2; }
   /* Text spans the full width here, so tint from the bottom up instead. */
   .scene { --veil-to: 0deg; }
   .scene:not(.scene--full)::after { background: linear-gradient(0deg, color-mix(in srgb, var(--paper) 86%, transparent), color-mix(in srgb, var(--paper) 72%, transparent) 75%, color-mix(in srgb, var(--paper) 40%, transparent)); }
   .page-head { align-content: end; }
+  .page-head--people { gap: 1rem; }
   .page-head--index .page-head__copy, .page-head--logos, .timeline { grid-template-columns: 1fr; }
   .page-head--stagger > * { grid-area: auto; }
   .page-head--stagger h1 span + span { text-align: left; }
