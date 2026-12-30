@@ -18,6 +18,6 @@ Then visit http://localhost:8000.
 - `css/motion.css`: animations
 - `js/config.js`: **contact details, fill in before publishing**
 - `js/modules/`: theme toggle, header, work filter, scroll animation and contact form
-- `assets/`: images and the Mona Sans font (SIL Open Font License). Photos are from Pexels: 2881224, 5223887, 3541557, 37095097, 7864533, 442150, 9354303, 10845119, 39808538, 4199524 and 7662061. Files in `assets/logos` are trademarks of their owners
+- `assets/`: images and the Mona Sans font (SIL Open Font License). Photos are from Pexels: 5223887, 3541557, 20797620, 7864533, 442150, 9354303, 10845119, 39808538, 40342988, 4174742, 6684793 and 4226270. Files in `assets/logos` are trademarks of their owners
 
 To publish, upload the folder to any static host.

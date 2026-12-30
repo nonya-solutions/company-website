@@ -1,5 +1,8 @@
 /* Reusable pieces: brand, header, buttons, chips, form fields. */
 .brand { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--ink); font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.015em; text-decoration: none; white-space: nowrap; }
+/* A near-white logo replaces the navy one in dark mode. */
+.brand__logo--light, [data-theme="dark"] .brand__logo { display: none; }
+[data-theme="dark"] .brand__logo--light { display: block; }
 
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.5rem 1.5rem; border: 0; border-radius: 99px; background: var(--action); color: var(--on-action); font-size: 0.9375rem; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 0.15s var(--ease), box-shadow 0.15s var(--ease); }
 .button:hover { background: var(--action-hover); }
